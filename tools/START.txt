@@ -1,0 +1,53 @@
+Prisma Studio • Windows x64
+
+Uruchom plik Uruchom.cmd i zostaw otwarte okno programu. Jeśli przeglądarka
+nie otworzy się automatycznie, wejdź na http://127.0.0.1:17841/
+
+Pierwszy pokaz „Gdzie jest moja paczka?” trwa około 33 sekund. Włącz go
+spacją. W ostatniej scenie wybierz Prześledź trasę, aby wrócić do mapy.
+Strzałki zmieniają scenę. M wycisza, C włącza napisy.
+
+TWÓJ POKAZ
+
+Połącz Copilota w ustawieniach przez logowanie na tym komputerze albo
+token GitHub z dostępem Copilot Requests. Wybierz model. Kliknij Nowa,
+nadaj tytuł i opisz, co ma zobaczyć odbiorca. Możesz dołączyć obrazy.
+
+„Pokaż, jak zamówienie przechodzi przez magazyn. Prowadź kamerę za paczką.
+Na końcu dodaj przycisk, który pozwoli jeszcze raz obejrzeć pakowanie.
+Całość ma trwać około pół minuty, z polskim lektorem.”
+
+Potem możesz napisać „Zwolnij na zakręcie i zmień taśmę na żółtą”.
+Model obsługujący obrazy może sam oglądać i poprawiać sceny oraz przejścia.
+Możesz też dołączyć wzorzec i napisać „Zachowaj styl tego przykładu,
+ale dopasuj układ do mojej treści”. Podgląd wymaga Edge lub Chrome.
+Przyciskiem stop w polu rozmowy zatrzymasz pracę nad bieżącą zmianą.
+Wybierz scenę na osi czasu i kliknij Narracja, by poprawić głos lub czas.
+Możesz wkleić cały tekst. Ustaw minimalny czas na 0, by dopasować scenę
+do nagrania. Długi tekst może pozostać w jednej scenie. Po zatrzymaniu
+nagrywania możesz wrócić do wpisanego tekstu i ponowić zapis.
+Historia pozwala wrócić do zapisanej wersji. Nazwa projektu otwiera listę.
+Kosz przy nazwie i przycisk „Usuń na stałe” usuwają prezentację wraz
+z rozmową, wersjami, obrazami i nagraniami używanymi tylko w tym projekcie.
+Pobrane pliki ZIP pozostają na dysku.
+
+OBRAZY I DANE
+
+Przeciągnij zdjęcia do czatu albo wybierz Dołącz. Obrazy w bibliotece
+możesz kadrować, zmieniać ich kolory i zapisywać jako kopie JPG lub PNG.
+Aby uzyskać nowe ilustracje, opisz je w czacie. Generowanie może zużywać
+dodatkowe kredyty Copilota za każdy obraz bez osobnego potwierdzenia.
+
+Po wysłaniu polecenia Copilot ma dostęp do treści i kodu pokazu, ostatnich
+wiadomości oraz podglądów udostępnionych obrazów. Copilot może pobierać
+kadry samego pokazu. Obrazy, których mu nie udostępniono, są zasłonięte.
+Analiza kadrów może zwiększyć zużycie limitu Copilota. Dane projektu i nagrania
+znajdziesz lokalnie w folderze data. Przed przeniesieniem programu zamknij
+okno startowe.
+
+NA SPOTKANIE
+
+Wybierz Eksportuj i Pobierz ZIP. Rozpakuj cały folder i otwórz START.html.
+Pokaz działa bez internetu, studia i konta. Oryginały zdjęć mogą zawierać
+metadane, np. lokalizację. W razie potrzeby użyj kopii z edytora.
+Przed wysyłką sprawdź animacje, fakty oraz wymowę lektora.

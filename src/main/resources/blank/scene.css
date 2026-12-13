@@ -1,0 +1,39 @@
+#root {
+  background: radial-gradient(at 75% 35%, #482b83, transparent 58%), linear-gradient(130deg, #08152d, #170e41);
+}
+#rings {
+  position: absolute;
+  inset: 0;
+}
+#rings i {
+  position: absolute;
+  left: 48vw;
+  top: -16vw;
+  border-radius: 100%;
+  width: 45vw;
+  height: 83vw;
+  border: 0.1vw solid var(--accent);
+}
+main {
+  position: absolute;
+  left: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 84%;
+}
+h1 {
+  font-size: 7vw;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+  margin: 2vw 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+span {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 1.6vw;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

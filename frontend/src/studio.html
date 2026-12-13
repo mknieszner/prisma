@@ -1,0 +1,849 @@
+@if (project) {
+  <header [attr.inert]="modal ? '' : null">
+    <button class="brand" (click)="dialog('projects')" [disabled]="changed" title="Moje prezentacje">
+      <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+        <defs>
+          <linearGradient id="a" x2="1" y2="1">
+            <stop stop-color="#a290ff" />
+            <stop offset="1" stop-color="#5336f3" />
+          </linearGradient>
+          <linearGradient id="b" x2="1" y2="0">
+            <stop stop-color="#5531ea" />
+            <stop offset="1" stop-color="#918aff" />
+          </linearGradient>
+        </defs>
+        <path d="M2 25 14 4q2-4 5-2l5 8-11 20H5q-5 0-3-5" fill="url(#a)" />
+        <path d="m18 2 15 24q2 4-3 4h-7L12 12l4-8z" fill="#5239e7" />
+        <path d="m2 26 15-8 14 7q5 3 0 5H5q-5 0-3-4" fill="url(#b)" /></svg
+      >Prisma
+    </button>
+    <span class="divider"></span>
+    <button class="project" (click)="dialog('projects')" [disabled]="changed" title="Moje prezentacje">
+      <lucide-icon name="folder-open" /><b>{{ project.deck.title }}</b
+      ><lucide-icon name="chevron-down" [size]="15" />
+    </button>
+    <span class="saved" title="Projekt zapisany na tym komputerze"
+      ><lucide-icon [name]="changed ? 'loader-circle' : 'check-circle-2'" [class.spin]="changed" [size]="16" />{{
+        changed ? "Pracuję…" : "Zapisano"
+      }}</span
+    >
+    <div class="space"></div>
+    <button class="nav new" (click)="dialog('new')" [disabled]="changed" title="Nowa prezentacja">
+      <lucide-icon name="plus" /><span>Nowa</span>
+    </button>
+    <button class="nav" (click)="dialog('history')" [disabled]="changed" title="Historia wersji">
+      <lucide-icon name="history" /><span>Historia</span>
+    </button>
+    <button class="icon" (click)="dialog('settings')" [disabled]="changed" aria-label="Ustawienia" title="Ustawienia">
+      <lucide-icon name="settings" />
+    </button>
+    <button class="primary export" (click)="dialog('export')" [disabled]="changed" title="Eksportuj">
+      <lucide-icon name="download" /><span>Eksportuj</span>
+    </button>
+  </header>
+  <div class="studio" [attr.inert]="modal ? '' : null">
+    <main [class.mobile-hidden]="mobileChat">
+      <div class="sheet">
+        <section class="toolbar">
+          @if (past) {
+            <strong>Podgląd wersji {{ rev }}</strong>
+            <div class="space"></div>
+            <button (click)="history(project.rev)">Wróć</button>
+            <button class="primary" (click)="change({ restore: rev }, 0)">Przywróć</button>
+          } @else {
+            <div class="slide-count">
+              <span>Scena {{ index + 1 }}</span
+              ><span class="muted">z {{ count }}</span>
+            </div>
+            <button class="icon small" title="Poprzednia scena" [disabled]="index === 0" (click)="cmd('back')">
+              <lucide-icon name="chevron-left" />
+            </button>
+            <button class="icon small" title="Następna scena" [disabled]="index >= count - 1" (click)="cmd('next')">
+              <lucide-icon name="chevron-right" />
+            </button>
+            <div class="space"></div>
+            <button class="tool" [disabled]="changed" (click)="library()" title="Obrazy" aria-label="Obrazy">
+              <lucide-icon name="images" [size]="16" /><span>Obrazy</span>
+            </button>
+            <button class="tool" [disabled]="changed" (click)="dialog('theme')" title="Kolor akcentu">
+              <lucide-icon name="palette" [size]="16" /><span>Akcent</span>
+            </button>
+            <button class="tool" [disabled]="changed" (click)="edit()" title="Edytuj scenę">
+              <lucide-icon name="pencil-line" [size]="16" />Edytuj scenę
+            </button>
+          }
+        </section>
+        <section class="theater" #box>
+          <div class="frame">
+            <iframe
+              #frame
+              title="Podgląd prezentacji"
+              src="/show/index.html"
+              sandbox="allow-scripts"
+              allow="autoplay"
+              (load)="sendFrame()"
+            ></iframe>
+          </div>
+          <div class="controls">
+            <button
+              class="play"
+              (click)="cmd('play')"
+              [attr.aria-label]="player.playing ? 'Pauza' : 'Odtwórz'"
+              title="Odtwórz lub wstrzymaj (spacja)"
+            >
+              <lucide-icon [name]="player.playing ? 'pause' : 'play'" [size]="17" />
+            </button>
+            <span>{{ clock(player.position) }}</span>
+            <input
+              aria-label="Czas odtwarzania"
+              type="range"
+              min="0"
+              step="0.05"
+              [max]="duration"
+              [value]="player.position"
+              [style.--progress]="(100 * player.position) / duration + '%'"
+              (input)="cmd('seek', +$any($event.target).value)"
+            />
+            <span class="duration">{{ clock(duration) }}</span>
+            <button class="icon sound" (click)="cmd('volume')" [title]="player.muted ? 'Włącz dźwięk' : 'Wycisz'">
+              <lucide-icon [name]="player.muted ? 'volume-x' : 'volume-2'" />
+            </button>
+            <button class="icon captions" [class.chosen]="player.captions" (click)="cmd('cc')" title="Napisy">
+              <lucide-icon name="captions" [size]="20" />
+            </button>
+            <div class="pop tempo">
+              <button (click)="toggle('speed')" title="Tempo odtwarzania">{{ player.speed }}×</button>
+              @if (menu === "speed") {
+                <div class="choices">
+                  @for (n of [0.75, 1, 1.05, 1.25, 1.5]; track n) {
+                    <button (click)="cmd('speed', n)">
+                      {{ n }}×
+                      @if (player.speed === n) {
+                        <lucide-icon name="check" />
+                      }
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+            <button class="icon" (click)="fullscreen()" title="Pełny ekran">
+              <lucide-icon [name]="full ? 'minimize' : 'maximize'" />
+            </button>
+          </div>
+        </section>
+        <section class="film">
+          <div class="strip" #strip>
+            @for (s of deck.chapters; track $index) {
+              <button
+                class="thumb"
+                [class.active]="$index === index"
+                (click)="go($index)"
+                [title]="s.title"
+                [attr.aria-label]="'Scena ' + ($index + 1) + ': ' + s.title"
+              >
+                <small>{{ clock(startOf($index)) }}</small><b>{{ s.title }}</b
+                ><i [style.width.%]="part($index)"></i>
+              </button>
+            }
+          </div>
+          @if (!past) {
+            <button class="add" [disabled]="changed" (click)="edit(true)" title="Dodaj scenę" aria-label="Dodaj scenę">
+              <lucide-icon name="plus" [size]="21" />
+            </button>
+          }
+        </section>
+        <button class="narration" (click)="edit()" [disabled]="past || changed" title="Edytuj tekst lektora">
+          <span class="mic"><lucide-icon name="audio-lines" [size]="19" /></span>
+          <span class="narr-copy"
+            ><strong>Narracja</strong><span>{{ chapter.narration || "Dodaj tekst lektora do tej sceny" }}</span></span
+          >
+          <lucide-icon name="pencil" [size]="15" />
+        </button>
+      </div>
+    </main>
+    <aside [class.mobile-hidden]="!mobileChat">
+      <div class="panel-head">
+        <span class="star"><lucide-icon name="sparkles" [size]="19" /></span>
+        <h2>Asystent</h2>
+        <div class="space"></div>
+        <button class="connect-chip" [class.live]="!!model" (click)="dialog('settings')" [disabled]="changed">
+          <i></i>{{ model ? "Copilot" : "Tryb lokalny" }}
+        </button>
+      </div>
+      <div class="chat" #chat aria-live="polite">
+        <ng-template #pictures let-ids>
+          @if (ids?.length) {
+            <div class="chat-pics">
+              @for (id of ids; track id) {
+                <button (click)="library(id)" [disabled]="changed" title="Pokaż obraz">
+                  <img [src]="url(id, true)" alt="Obraz z rozmowy" />
+                </button>
+              }
+            </div>
+          }
+        </ng-template>
+        @for (m of project.messages; track $index) {
+          @if (m.author === "user") {
+            <div class="bubble">
+              {{ m.body }}<ng-container *ngTemplateOutlet="pictures; context: { $implicit: m.pictures }" />
+            </div>
+          } @else {
+            <div class="reply">
+              <div class="author"><lucide-icon name="sparkles" [size]="17" />Prisma</div>
+              <div class="message">{{ m.body }}</div>
+              <ng-container *ngTemplateOutlet="pictures; context: { $implicit: m.pictures }" />
+              @if ($index === project.messages.length - 1 && !pending && !past && m.rev === rev && count > 1) {
+                <button class="result" (click)="playFromStart()" title="Odtwórz od początku">
+                  <span class="result-icon"><lucide-icon name="presentation" [size]="21" /></span>
+                  <span
+                    ><b>{{ deck.title }}</b
+                    ><small>{{ countLabel(count) }} · {{ clock(duration) }}</small></span
+                  >
+                  <lucide-icon name="circle-play" [size]="20" />
+                </button>
+              }
+            </div>
+          }
+        }
+        @if (pending) {
+          <div class="bubble">
+            {{ pending }}<ng-container *ngTemplateOutlet="pictures; context: { $implicit: pendingImages }" />
+          </div>
+        }
+        @if (job) {
+          <div class="reply">
+            <div class="author"><lucide-icon class="spin" name="loader-circle" />{{ busy }}</div>
+            <div class="message">{{ partial }}</div>
+            <ng-container *ngTemplateOutlet="pictures; context: { $implicit: incoming }" />
+          </div>
+        }
+      </div>
+      <div class="compose">
+        @if (past) {
+          <button class="secondary wide" (click)="history(project.rev)">Wróć do aktualnej wersji</button>
+        } @else {
+          @if (!changed && !queue.length && !msg) {
+            <div class="suggest">
+              <button (click)="send('Zmień kolorystykę')"><lucide-icon name="palette" />Zmień kolory</button>
+              <button (click)="send('Skróć narrację')"><lucide-icon name="audio-lines" />Skróć narrację</button>
+              <button (click)="model ? send('Dodaj na końcu animowaną scenę z pytaniami') : addClosing()">
+                <lucide-icon name="list-plus" />Dodaj scenę z pytaniami
+              </button>
+            </div>
+          }
+          <div
+            class="composer"
+            (dragover)="$event.preventDefault()"
+            (drop)="transfer($event)"
+            (paste)="transfer($event)"
+          >
+            @if (!job) {
+              <div class="row attach-tools">
+                <input type="file" multiple hidden [accept]="formats" #picker (change)="pick(picker, 'chat')" />
+                <button
+                  [disabled]="changed"
+                  (click)="picker.click()"
+                  title="Wybierz JPG, PNG lub WebP, przeciągnij albo wklej obraz"
+                >
+                  <lucide-icon name="paperclip" [size]="15" />Dołącz
+                </button>
+                @if (gallery.length) {
+                  <button
+                    [disabled]="changed"
+                    (click)="library()"
+                    title="Obrazy z projektu"
+                    aria-label="Obrazy z projektu"
+                  >
+                    <lucide-icon name="images" [size]="16" />Obrazy z projektu
+                  </button>
+                }
+              </div>
+              @if (queue.length) {
+                <div class="queue">
+                  @for (id of queue; track id) {
+                    <div class="queued">
+                      <button (click)="library(id)" [disabled]="changed" [attr.aria-label]="'Obraz ' + ($index + 1)">
+                        <img [src]="url(id, true)" alt="" />
+                      </button>
+                      <button
+                        class="remove"
+                        [disabled]="changed"
+                        (click)="queue.splice($index, 1)"
+                        aria-label="Odłącz obraz"
+                      >
+                        <lucide-icon name="x" [size]="12" />
+                      </button>
+                    </div>
+                  }
+                </div>
+                <small class="share-note">{{
+                  model
+                    ? "Wyślesz podglądy do Copilota. Będą dostępne w kolejnych rozmowach w tym projekcie."
+                    : "Wpisz „Wstaw obraz” lub wybierz model do analizy."
+                }}</small>
+              }
+              @if (uploading) {
+                <small class="share-note">Dodaję obrazy…</small>
+              }
+            }
+            <textarea
+              #prompt
+              [(ngModel)]="msg"
+              [disabled]="changed"
+              (keydown.enter)="enter($any($event))"
+              aria-label="Wiadomość"
+              [placeholder]="model ? 'Opisz, co chcesz stworzyć lub zmienić…' : 'Co chcesz zmienić?'"
+            ></textarea>
+            <div class="row options">
+              <div class="pop">
+                <button class="model" (click)="toggle('model')" [disabled]="changed" title="Wybierz model">
+                  <lucide-icon name="layers" [size]="15" /><span>{{ selected?.name || "Wybierz model" }}</span
+                  ><lucide-icon name="chevron-down" [size]="13" />
+                </button>
+                @if (menu === "model") {
+                  <div class="choices models">
+                    <small>Wybierz model</small>
+                    @if (models.length) {
+                      <small><lucide-icon name="eye" [size]="13" /> Analizuje obrazy</small>
+                    }
+                    <button (click)="choose('')">
+                      Polecenia lokalne
+                      @if (!model) {
+                        <lucide-icon name="check" />
+                      }
+                    </button>
+                    @for (m of models; track m.id) {
+                      <button (click)="choose(m.id)">
+                        {{ m.name }}
+                        @if (m.vision) {
+                          <lucide-icon name="eye" [size]="14" title="Analizuje obrazy" />
+                        }
+                        @if (model === m.id) {
+                          <lucide-icon name="check" />
+                        }
+                      </button>
+                    }
+                    <button class="link" (click)="dialog('settings')">
+                      {{ models.length ? "Ustawienia" : "Połącz GitHub Copilot" }}<lucide-icon name="arrow-right" />
+                    </button>
+                  </div>
+                }
+              </div>
+              @if (selected?.efforts?.length) {
+                <div class="pop">
+                  <button class="model" (click)="toggle('effort')" [disabled]="changed" title="Poziom rozumowania">
+                    <lucide-icon name="brain" [size]="15" />{{ effortNames[effort] || effort || "Auto" }}
+                  </button>
+                  @if (menu === "effort") {
+                    <div class="choices">
+                      <small>Rozumowanie</small>
+                      @for (e of [""].concat(selected!.efforts); track e) {
+                        <button (click)="reasoning(e)">
+                          {{ effortNames[e] || e || "Auto" }}
+                          @if (e === effort) {
+                            <lucide-icon name="check" />
+                          }
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+              <div class="space"></div>
+              @if (job) {
+                <button class="send" (click)="cancel()" aria-label="Zatrzymaj">
+                  <lucide-icon name="square" [size]="15" />
+                </button>
+              } @else {
+                <button class="send" (click)="send()" [disabled]="changed || !msg.trim()" aria-label="Wyślij">
+                  <lucide-icon name="arrow-up" [size]="20" />
+                </button>
+              }
+            </div>
+          </div>
+          @if (!model) {
+            <button class="hint" (click)="dialog('settings')">
+              {{ models.length ? "Wybierz model Copilota, by pisać swobodnie" : "Połącz Copilota, aby tworzyć z AI" }}
+              <lucide-icon name="arrow-right" [size]="13" />
+            </button>
+          }
+        }
+      </div>
+    </aside>
+  </div>
+  <div class="mobile" [attr.inert]="modal ? '' : null">
+    <button (click)="mobileChat = false" [class.chosen]="!mobileChat"><lucide-icon name="monitor-play" />Podgląd</button
+    ><button (click)="mobileChat = true" [class.chosen]="mobileChat">
+      <lucide-icon name="message-circle" />Asystent
+    </button>
+  </div>
+} @else if (ready) {
+  <main class="welcome" [attr.inert]="modal ? '' : null">
+    <section>
+      <span class="welcome-icon"><lucide-icon name="presentation" [size]="34" /></span>
+      <h1>Tu pojawią się Twoje prezentacje</h1>
+      <p>Zacznij od własnego pomysłu lub zobacz, jak działa Prisma na przykładzie.</p>
+      <button class="primary" (click)="dialog('new')" [disabled]="loading">
+        <lucide-icon name="plus" />Nowa prezentacja
+      </button>
+      <button class="link" (click)="create(true)" [disabled]="loading">Otwórz przykład</button>
+    </section>
+  </main>
+}
+@if (ready) {
+  @if (modal) {
+    <div class="veil" (click)="close()">
+      <section
+        role="dialog"
+        aria-modal="true"
+        class="dialog"
+        [attr.aria-labelledby]="modal === 'delete' ? 'delete-title' : null"
+        [attr.aria-describedby]="modal === 'delete' ? 'delete-target delete-description' : null"
+        [class.wide-dialog]="modal === 'edit'"
+        [class.media-dialog]="modal === 'images' || modal === 'photo'"
+        (click)="$event.stopPropagation()"
+      >
+        <button class="icon close" (click)="close()" [disabled]="loading || uploading" aria-label="Zamknij">
+          <lucide-icon name="x" />
+        </button>
+        @switch (modal) {
+          @case ("images") {
+            <h2>Obrazy w prezentacji</h2>
+            <div class="library" (dragover)="$event.preventDefault()" (drop)="transfer($event, false)">
+              <div class="collection">
+                @if (!past) {
+                  <input
+                    type="file"
+                    hidden
+                    [accept]="formats"
+                    multiple
+                    #localPicker
+                    (change)="pick(localPicker, 'library')"
+                  />
+                  <button class="drop" (click)="localPicker.click()" [disabled]="uploading">
+                    <lucide-icon name="image-plus" [size]="22" /><span
+                      >{{ uploading ? "Dodaję obrazy…" : "Dodaj obrazy" }}<small>JPG, PNG, WebP · do 12 MB</small></span
+                    >
+                  </button>
+                }
+                <div class="gallery">
+                  @for (pic of gallery; track pic.id) {
+                    <button class="tile" [class.chosen]="photo?.id === pic.id" [title]="pic.name" (click)="photo = pic">
+                      <img [src]="url(pic.id, true)" [alt]="pic.name" loading="lazy" />
+                      @if (pic.origin === "generated" || pic.origin === "assistant") {
+                        <lucide-icon name="sparkles" [size]="14" />
+                      }
+                    </button>
+                  }
+                </div>
+              </div>
+              @if (photo; as pic) {
+                <div class="detail">
+                  <div class="photo-view"><img [src]="url(pic.id)" [alt]="pic.name" /></div>
+                  <div class="row photo-meta">
+                    <div>
+                      <b>{{ pic.name }}</b><small
+                        >{{ origins[pic.origin] }} · {{ pic.width }} × {{ pic.height }} px</small
+                      >
+                    </div>
+                    <a
+                      class="icon"
+                      [href]="url(pic.id)"
+                      [download]="pic.name"
+                      title="Pobierz obraz"
+                      aria-label="Pobierz obraz"
+                      ><lucide-icon name="download"
+                    /></a>
+                  </div>
+                  @if (!past) {
+                    <div class="row media-actions">
+                      <button class="secondary" [disabled]="changed" (click)="editPhoto(pic)">
+                        <lucide-icon name="crop" [size]="16" />Edytuj
+                      </button>
+                      <button class="secondary" [disabled]="changed || queue.includes(pic.id)" (click)="attach(pic.id)">
+                        <lucide-icon name="paperclip" [size]="16" />{{
+                          queue.includes(pic.id) ? "Dołączono" : "Dołącz do czatu"
+                        }}
+                      </button>
+                      <button class="primary" [disabled]="changed" (click)="insert(pic)">
+                        Wstaw do sceny {{ index + 1 }}
+                      </button>
+                    </div>
+                  }
+                  <small class="sharing">{{
+                    pic.shared
+                      ? "Asystent może obejrzeć ten obraz w tym projekcie."
+                      : "Obraz jest lokalny. Copilot zobaczy go po wysłaniu w czacie."
+                  }}</small>
+                </div>
+              } @else {
+                <div class="empty-photos">
+                  <lucide-icon name="images" [size]="36" />
+                  <b>Tutaj znajdziesz swoje obrazy</b>
+                  <span
+                    >Przeciągnij tu pliki lub poproś asystenta o stworzenie ilustracji. Obraz możesz wstawić do sceny
+                    lub dołączyć do rozmowy.</span
+                  >
+                </div>
+              }
+            </div>
+          }
+          @case ("photo") {
+            <h2>Edytuj obraz</h2>
+            <div class="photo-editor">
+              <div class="adjustment">
+                <div class="photo-view">
+                  <div
+                    class="crop-window"
+                    [style.aspectRatio]="editor.aspect"
+                    [style.width]="'min(100%,' + editor.aspect * 100 + 'cqh)'"
+                  >
+                    <img [src]="url(editor.source.id)" [ngStyle]="editor.preview" alt="Podgląd kadru" />
+                  </div>
+                </div>
+                <div class="row columns">
+                  <label
+                    >Format<select [(ngModel)]="editor.format">
+                      <option value="jpg">JPG</option>
+                      <option value="png">PNG</option>
+                    </select></label
+                  >
+                  <label
+                    >Szerokość w px<input
+                      type="number"
+                      min="1"
+                      max="12000"
+                      [placeholder]="editor.croppedWidth"
+                      [(ngModel)]="editor.width"
+                  /></label>
+                </div>
+                @if (editor.format === "jpg") {
+                  <label
+                    >Jakość JPG <small>{{ editor.quality }}%</small
+                    ><input type="range" min="1" max="100" [(ngModel)]="editor.quality"
+                  /></label>
+                }
+              </div>
+              <div class="adjustment">
+                <label
+                  >Kadr<select [(ngModel)]="editor.ratio">
+                    @for (r of frames; track r[0]) {
+                      <option [ngValue]="r[1]">{{ r[0] }}</option>
+                    }
+                  </select></label
+                >
+                <label
+                  >Powiększenie <small>{{ editor.zoom }}%</small
+                  ><input type="range" min="100" max="300" [(ngModel)]="editor.zoom"
+                /></label>
+                <label
+                  >Pozycja w poziomie<input
+                    type="range"
+                    min="0"
+                    max="100"
+                    [disabled]="editor.crop.w >= 100"
+                    [(ngModel)]="editor.horizontal"
+                /></label>
+                <label
+                  >Pozycja w pionie<input
+                    type="range"
+                    min="0"
+                    max="100"
+                    [disabled]="editor.crop.h >= 100"
+                    [(ngModel)]="editor.vertical"
+                /></label>
+                @for (a of adjustments; track a[0]) {
+                  <label
+                    >{{ a[1] }} <small>{{ editor[a[0]] }}</small><input
+                      type="range"
+                      min="-100"
+                      max="100"
+                      [(ngModel)]="editor[a[0]]"
+                  /></label>
+                }
+              </div>
+            </div>
+            <div class="end media-actions">
+              <button class="link" (click)="editPhoto(editor.source)" [disabled]="loading">Wyzeruj zmiany</button>
+              <div class="space"></div>
+              <button class="secondary" (click)="library(editor.source.id)" [disabled]="loading">Wróć</button>
+              <button class="primary" (click)="savePhoto()" [disabled]="loading">
+                {{ loading ? "Zapisuję…" : "Zapisz kopię" }}
+              </button>
+            </div>
+          }
+          @case ("projects") {
+            <h2>Moje prezentacje</h2>
+            <div class="row pad">
+              <button class="primary" (click)="dialog('new')" [disabled]="loading">
+                <lucide-icon name="plus" />Nowa prezentacja
+              </button>
+              <button (click)="dialog('rename')" class="secondary" [disabled]="loading">Zmień nazwę</button>
+            </div>
+            @for (p of projects; track p.id) {
+              <div class="project-row">
+                <button class="entry" (click)="open(p.id)" [disabled]="loading">
+                  <lucide-icon name="presentation" />
+                  <span><b>{{ p.title }}</b><small>{{ date(p.time) }} · wersja {{ p.rev }}</small></span>
+                  @if (project?.id === p.id) {
+                    <lucide-icon name="check" aria-label="Otwarta" />
+                  }
+                </button>
+                <button
+                  class="icon trash"
+                  [id]="'delete-' + p.id"
+                  [disabled]="loading"
+                  [attr.aria-label]="'Usuń prezentację „' + p.title + '”'"
+                  title="Usuń prezentację"
+                  (click)="removing = p; dialog('delete')"
+                >
+                  <lucide-icon name="trash-2" [size]="17" />
+                </button>
+              </div>
+            }
+            <button class="link" (click)="create(true)" [disabled]="loading">Otwórz nową kopię przykładu</button>
+          }
+          @case ("delete") {
+            @if (removing; as p) {
+              <h2 id="delete-title">Usunąć prezentację?</h2>
+              <div id="delete-target" class="footnote">
+                <lucide-icon name="presentation" />
+                <span><strong>{{ p.title }}</strong><small>{{ date(p.time) }} · wersja {{ p.rev }}</small></span>
+              </div>
+              <p id="delete-description">
+                Usuniesz też rozmowę, historię wersji, obrazy i nagrania używane tylko w tej prezentacji.
+                Tej operacji nie można cofnąć.
+              </p>
+              <div class="end">
+                <button class="secondary" autofocus (click)="close()" [disabled]="loading">Anuluj</button>
+                <button class="primary confirm-delete" (click)="deleteProject(p)" [disabled]="loading">
+                  <lucide-icon [name]="loading ? 'loader-circle' : 'trash-2'" [class.spin]="loading" [size]="16" />
+                  {{ loading ? "Usuwam…" : "Usuń na stałe" }}
+                </button>
+              </div>
+            }
+          }
+          @case ("rename") {
+            <h2>Zmień nazwę prezentacji</h2>
+            <label>Nazwa<input autofocus maxlength="120" [(ngModel)]="title" /></label>
+            <div class="end">
+              <button class="primary" [disabled]="!title.trim()" (click)="setInfo('title', title)">Zapisz</button>
+            </div>
+          }
+          @case ("new") {
+            <h2>Nowa prezentacja</h2>
+            <label
+              >Tytuł<input autofocus maxlength="100" [(ngModel)]="title" placeholder="Np. Nasz plan na wiosnę"
+            /></label>
+            @if (model) {
+              <label
+                >Co chcesz pokazać? <small>Opcjonalnie</small
+                ><textarea
+                  rows="4"
+                  [(ngModel)]="newPrompt"
+                  placeholder="Opisz odbiorców, cel i najważniejsze punkty."
+                ></textarea>
+              </label>
+            } @else {
+              <p>Rozpoczniesz od animowanego tytułu. Chcesz stworzyć całą prezentację z opisu?</p>
+              <button class="secondary wide" (click)="configuringNew = true; dialog('settings')">
+                <lucide-icon name="sparkles" />{{ models.length ? "Wybierz model" : "Połącz GitHub Copilot" }}
+              </button>
+            }
+            <input hidden type="file" multiple [accept]="formats" #newPick (change)="pick(newPick, 'new')" />
+            <button class="link add-files" [disabled]="loading" (click)="newPick.click()">
+              <lucide-icon name="paperclip" [size]="16" />Dołącz obrazy
+            </button>
+            @for (f of newFiles; track $index) {
+              <button class="new-file" [disabled]="loading" (click)="newFiles.splice($index, 1)" title="Odłącz">
+                <span>{{ f.name }}</span><lucide-icon name="x" [size]="14" />
+              </button>
+            }
+            @if (newFiles.length) {
+              <small>{{
+                model && newPrompt.trim()
+                  ? "Copilot otrzyma podglądy obrazów do wykorzystania w tym projekcie."
+                  : "Obrazy będą czekać w polu wiadomości."
+              }}</small>
+            }
+            <div class="end">
+              <button class="primary" (click)="create()" [disabled]="loading || !title.trim()">
+                Utwórz prezentację <lucide-icon name="arrow-right" />
+              </button>
+            </div>
+          }
+          @case ("history") {
+            <h2>Historia wersji</h2>
+            <p>Wybierz wersję, aby ją obejrzeć lub pobrać. Przywracanie zachowa późniejsze zmiany.</p>
+            @for (v of project?.versions; track v.rev) {
+              <button class="entry" (click)="history(v.rev)">
+                <span class="badge">{{ v.rev }}</span><span
+                  ><b>{{ v.label }}</b
+                  ><small>{{ date(v.time) }} {{ v.rev === project?.rev ? " · Aktualna" : "" }}</small></span
+                ><lucide-icon name="chevron-right" />
+              </button>
+            }
+          }
+          @case ("theme") {
+            <h2>Kolor akcentu</h2>
+            <p>Zmieni elementy animacji korzystające z koloru projektu.</p>
+            @for (t of colors; track t[1]) {
+              <button class="entry" (click)="setInfo('accent', t[1])">
+                <i class="swatch" [style.background]="t[1]"></i><b>{{ t[0] }}</b>
+                @if (deck.accent === t[1]) {
+                  <lucide-icon name="check" />
+                }
+              </button>
+            }
+          }
+          @case ("edit") {
+            <h2>{{ add ? "Dodaj scenę" : "Scena " + (index + 1) }}</h2>
+            <label>Nazwa sceny<input autofocus maxlength="160" [(ngModel)]="draft.title" /></label>
+            <label
+              >Tekst lektora<textarea
+                rows="5"
+                [(ngModel)]="draft.narration"
+                placeholder="Co słyszy odbiorca?"
+              ></textarea>
+            </label>
+            <div class="row columns">
+              <label
+                >Minimalny czas w sekundach<input
+                  type="number"
+                  min="0"
+                  step="any"
+                  [(ngModel)]="draft.seconds"
+              /></label>
+              <label
+                >Obraz na cały ekran<select [(ngModel)]="draft.image">
+                  <option value="">Pokaż animację</option>
+                  @for (pic of gallery; track pic.id) {
+                    <option [value]="pic.id">{{ pic.name }}</option>
+                  }
+                </select></label
+              >
+            </div>
+            <small
+              >Czas automatycznie wydłuży się do końca nagrania. Wybrany obraz zastąpi animację na czas tej
+              sceny.</small
+            >
+            <div class="end">
+              @if (!add && count > 1) {
+                <button class="icon danger" title="Usuń scenę" aria-label="Usuń scenę" (click)="removeChapter()">
+                  <lucide-icon name="trash-2" />
+                </button>
+              }
+              <div class="space"></div>
+              <button class="primary" [disabled]="!draft.title.trim()" (click)="saveChapter()">
+                {{ add ? "Dodaj scenę" : "Zapisz zmiany" }}
+              </button>
+            </div>
+          }
+          @case ("settings") {
+            <h2>Ustawienia asystenta</h2>
+            @if (models.length) {
+              <p class="success">Połączono z GitHub Copilot</p>
+              <label
+                >Model<select [ngModel]="model" (ngModelChange)="choose($event)">
+                  <option value="">Polecenia lokalne</option>
+                  @for (m of models; track m.id) {
+                    <option [value]="m.id">{{ m.name }}{{ m.vision ? " · analizuje obrazy" : "" }}</option>
+                  }
+                </select></label
+              >
+              @if (selected?.efforts?.length) {
+                <label
+                  >Rozumowanie<select [ngModel]="effort" (ngModelChange)="reasoning($event)">
+                    <option value="">Automatyczne</option>
+                    @for (e of selected!.efforts; track e) {
+                      <option [value]="e">{{ effortNames[e] || e }}</option>
+                    }
+                  </select></label
+                >
+              }
+                @if (selected?.vision) {
+                  <p>Model może sam oglądać i poprawiać sceny. Obrazy, których mu nie udostępniono, są zasłonięte.</p>
+                }
+                <p>
+                  {{
+                    generator
+                    ? "Opisz w czacie, jakie ilustracje chcesz dodać. " +
+                      generator +
+                      " może zużyć dodatkowe kredyty za każdy utworzony obraz."
+                    : "Generator obrazów jest niedostępny dla tego konta."
+                }}
+              </p>
+              <div class="end">
+                <button (click)="disconnect()">Rozłącz</button><button class="primary" (click)="close()">Gotowe</button>
+              </div>
+            } @else {
+              <p>
+                W trybie lokalnym możesz edytować sceny i używać podpowiedzi pod rozmową. Aby tworzyć z dowolnego opisu,
+                połącz konto GitHub Copilot.
+              </p>
+              <p>
+                  Copilot otrzyma treść pokazu, ostatnie wiadomości i podglądy załączników. Może oglądać kadry
+                  prezentacji i wracać do obrazów udostępnionych w tym projekcie.
+              </p>
+              <button class="primary wide" (click)="connect(true)" [disabled]="loading">
+                <lucide-icon [name]="loading ? 'loader-circle' : 'link-2'" [class.spin]="loading" />{{
+                  loading ? "Łączę…" : "Użyj logowania z tego komputera"
+                }}
+              </button>
+              <details>
+                <summary>Połącz za pomocą tokenu</summary>
+                <label
+                  >Token GitHub<input type="password" [(ngModel)]="token" autocomplete="off" placeholder="github_pat_…"
+                /></label>
+                <p>
+                  Użyj tokenu z uprawnieniem Copilot Requests. Token pozostaje w pamięci aplikacji do rozłączenia lub
+                  zamknięcia studia.
+                </p>
+                <button class="secondary wide" (click)="connect(false)" [disabled]="loading || !token.trim()">
+                  Połącz
+                </button>
+              </details>
+            }
+            <div class="footnote">
+              <lucide-icon name="mic-2" />{{
+                voice
+                  ? "Polski lektor jest dostępny na tym komputerze."
+                  : "Nowe nagrania wymagają lokalnego pakietu lektora."
+              }}
+            </div>
+          }
+          @case ("export") {
+            <h2>Eksportuj prezentację</h2>
+            <p>{{ deck.title }} · Wersja {{ rev }}</p>
+            @if (hasOriginals) {
+              <p>
+                Ten pokaz zawiera oryginały wgranych zdjęć wraz z ich metadanymi. By usunąć metadane, w edytorze zapisz
+                kopię i wstaw ją do sceny.
+              </p>
+            }
+            <div class="footnote">
+              <lucide-icon name="monitor-play" />Rozpakuj pobrany plik ZIP i otwórz START.html w przeglądarce.
+              Prezentacja działa bez internetu.
+            </div>
+            @if (missingAudio) {
+              <p>Część scen nie ma nagrania. Ich tekst lektora jest dostępny w napisach.</p>
+            }
+            <a class="primary wide" [href]="zip" download (click)="close()"
+              ><lucide-icon name="download" />Pobierz ZIP</a
+            >
+          }
+        }
+        @if (problem) {
+          <p class="error" role="alert">{{ problem }}</p>
+        }
+      </section>
+    </div>
+  }
+} @else {
+  <div class="splash"><lucide-icon class="spin" name="loader-circle" />Otwieram studio…</div>
+}
+@if (problem ? !modal : note) {
+  <button class="toast" (click)="note = ''; problem = ''" role="status">
+    {{ problem || note }}<lucide-icon name="x" [size]="16" />
+  </button>
+}

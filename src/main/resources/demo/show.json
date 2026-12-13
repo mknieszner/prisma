@@ -1,0 +1,27 @@
+{
+  "title": "Gdzie jest moja paczka?",
+  "accent": "#6effcf",
+  "assets": {},
+  "chapters": [
+    {
+      "title": "Pytanie klienta",
+      "narration": "Gdzie jest moja paczka? Za tym prostym pytaniem kryje się kilka kroków. Zobacz, jak asystent znajduje odpowiedź.",
+      "seconds": 8
+    },
+    {
+      "title": "Numer zamówienia",
+      "narration": "Asystent odczytuje numer zamówienia z rozmowy. Łączy go z właściwą przesyłką i pyta o jej status.",
+      "seconds": 7
+    },
+    {
+      "title": "Trasa kuriera",
+      "narration": "System dostaw pokazuje ostatni odcinek trasy. Kurier odebrał paczkę z sortowni i jedzie już pod wskazany adres.",
+      "seconds": 8
+    },
+    {
+      "title": "Odpowiedź",
+      "narration": "Teraz wystarczy jedno zdanie. Twoja paczka jest już w drodze i dotrze dzisiaj między czternastą a szesnastą.",
+      "seconds": 8
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(inter-ext.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: 100dvh;
+  background: #10121c;
+  font:
+    500 14px Inter,
+    Arial,
+    sans-serif;
+  color: white;
+}
+body.offline {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+#stage {
+  width: min(100vw, 177.7777778vh);
+  aspect-ratio: 16/9;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  cursor: pointer;
+}
+.offline #stage {
+  width: min(100vw, calc((100dvh - 60px) * 16 / 9));
+}
+#canvas,
+#still,
+#canvas iframe,
+#fault {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+#still {
+  object-fit: contain;
+  background: #10121c;
+}
+#fault {
+  display: grid;
+  place-items: center;
+  background: #10121c;
+  font-size: 2cqw;
+}
+#sub {
+  pointer-events: none;
+}
+#sub {
+  position: absolute;
+  bottom: 2.2cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10111be6;
+  border-radius: 0.65cqw;
+  text-align: center;
+  padding: 0.7cqw 1.3cqw;
+  font-size: 2.1cqw;
+  width: max-content;
+  max-width: 88%;
+  line-height: 1.4;
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 1vw, 18px);
+  width: min(100%, 1080px);
+  padding: 0 2vw;
+  height: 60px;
+  font-variant-numeric: tabular-nums;
+}
+button,
+input {
+  cursor: pointer;
+  accent-color: #9984ff;
+}
+footer input {
+  min-width: 0;
+  flex: 1;
+}
+button {
+  color: white;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: 20px;
+  min-width: 32px;
+  font-weight: 600;
+}
+button:hover,
+.on {
+  background: #ffffff33;
+}
+#play {
+  background: #7555ef;
+  width: 36px;
+}
+#volume.on {
+  opacity: 0.45;
+}
+@media (max-width: 550px) {
+  #clock,
+  #total,
+  #speed {
+    display: none;
+  }
+}

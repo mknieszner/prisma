@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prezentacja</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main id="stage"><div id="canvas"></div><img id="still" alt="" hidden><div id="fault" hidden>Nie udało się odtworzyć animacji.</div><div id="sub" hidden></div></main>
+<footer id="controls" hidden>
+<button id="back" title="Poprzednia scena (←)" aria-label="Poprzednia scena">❮</button>
+<button id="play" title="Odtwórz lub wstrzymaj (spacja)" aria-label="Odtwórz lub wstrzymaj">▶</button>
+<button id="next" title="Następna scena (→)" aria-label="Następna scena">❯</button>
+<span id="clock"></span><input id="seek" aria-label="Czas" type="range" min="0" step="0.05" value="0">
+<span id="total"></span>
+<button id="volume" title="Dźwięk" aria-label="Dźwięk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
+<button id="cc" title="Napisy" aria-label="Napisy">CC</button>
+<button id="speed" title="Tempo">1×</button>
+<button id="fs" title="Pełny ekran" aria-label="Pełny ekran"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg></button>
+</footer>
+<!--DATA-->
+<script src="player.js"></script>
+</body></html>

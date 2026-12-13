@@ -1,0 +1,48 @@
+# Prisma projects, recordings, local sessions and portable installations
+/data/
+/.copilot/
+/.runtime/
+/outputs/
+/work/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+
+# Maven, Angular and local packaging
+/.build/
+/target/
+/out/
+/*.jar
+/*.zip
+node_modules/
+/frontend/dist/
+/frontend/.angular/
+/frontend/coverage/
+__pycache__/
+*.py[cod]
+
+# IDE, OS and temporary files
+.idea/
+*.iml
+*.iws
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.log.*
+*.tmp
+*.bak
+*~

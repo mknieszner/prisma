@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Scena</title>
+<style>
+*{box-sizing:border-box}
+body,#root{position:absolute;inset:0;margin:0;overflow:hidden}
+body{background:#0d1020;color:white;font:500 2vw/1.3 "Segoe UI",Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(()=>{
+'use strict';
+let started=false, failed=false, paint, lastFrame;
+const post=(type,value)=>parent.postMessage({type,value},'*');
+const fail=message=>{
+ if(failed)return;
+ failed=true;
+ post('fault',String(message||'Błąd sceny').slice(0,350));
+};
+addEventListener('error',e=>fail(e.message+' (scene.js, '+e.lineno+')'));
+addEventListener('unhandledrejection',e=>fail(e.reason?.message||e.reason));
+function draw(frame){
+ if(failed)return;
+ lastFrame=frame;
+ try{
+   const f={...frame,chapter:window.prisma.chapters[frame.index],width:innerWidth,height:innerHeight};
+   if(paint)paint(f);
+   for(const a of document.getAnimations()){
+     if(a.playState!=='paused')a.pause();
+     a.currentTime=f.time*1000;
+   }
+ }catch(e){fail(e.message)}
+}
+function start(data){
+ const {deck,media,checks,frame}=data;
+ const root=document.getElementById('root');
+ const image=key=>media[deck.assets[key]]||'';
+ window.prisma=Object.freeze({
+    title:deck.title,chapters:deck.chapters,accent:deck.accent,image,
+    goTo:i=>{if(Number.isInteger(i)&&i>=0&&i<deck.chapters.length)post('jump',i)}
+ });
+ document.documentElement.style.setProperty('--accent',deck.accent);
+ for(const key of Object.keys(deck.assets))document.documentElement.style.setProperty('--image-'+key,'url("'+image(key)+'")');
+ const tpl=document.createElement('template');
+ tpl.innerHTML=deck.html;
+ tpl.content.querySelectorAll('script,base,link,meta,iframe,object,embed').forEach(el=>el.remove());
+ root.append(tpl.content);
+ const css=document.createElement('style');css.textContent=deck.css;document.head.append(css);
+ root.querySelectorAll('img[data-image]').forEach(el=>el.src=image(el.dataset.image));
+ const script=document.createElement('script');
+ script.textContent=deck.js+'\n;window.__scenePaint = typeof render==="function"?render:window.render;\n//# sourceURL=scene.js';
+ document.body.append(script);
+ if(failed)return;
+ paint=window.__scenePaint;
+ for(const f of checks||[])draw(f);
+ draw(frame);
+ if(!root.childElementCount&&!root.textContent.trim())fail('Scena jest pusta.');
+ if(!failed)post('painted');
+}
+addEventListener('message',e=>{
+ if(e.source!==parent||!e.data)return;
+ if(e.data.type==='init'&&!started){
+   started=true;
+   try{start(e.data)}catch(ex){fail(ex.message)}
+ }else if(started&&e.data.type==='frame')draw(e.data.frame);
+});
+addEventListener('resize',()=>{if(lastFrame)draw(lastFrame)});
+addEventListener('click',e=>{
+ if(e.defaultPrevented||e.target.closest('a,button,input,textarea,select,[role=button],[data-interactive]'))return;
+ post('key','play');
+});
+addEventListener('keydown',e=>{
+ if(e.target.closest('button,input,textarea,select'))return;
+ const key={Space:'play',ArrowLeft:'back',ArrowRight:'next',KeyM:'volume',KeyC:'cc'}[e.code];
+ if(key){e.preventDefault();post('key',key)}
+});
+post('ready');
+})();
+</script>
+</body></html>
