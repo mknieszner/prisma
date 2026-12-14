@@ -97,7 +97,7 @@ node check.mjs offline
 
 ## Galeria na GitHub Pages
 
-GitHub Pages publikuje pliki z katalogu `docs` na gałęzi `main`. Oba pokazy powstały bezpośrednio w HTML, CSS i JavaScript jako przykłady możliwości Prismy. Nagrania wykorzystują ten sam polski głos co aplikacja. Dane firmy kurierskiej są fikcyjne. Strona działa niezależnie od edytora i nie wymaga logowania.
+GitHub Pages publikuje pliki z katalogu `docs` na gałęzi `main`. Oba pokazy powstały bezpośrednio w HTML, CSS i JavaScript jako przykłady możliwości Prismy. W galerii słychać dwa polskie głosy syntetyczne Microsoft. Marek prowadzi prezentację biznesową, a Zofia szkolenie z GitHub Copilot. Gotowe pliki MP3 są częścią strony. Lokalny edytor nadal używa Pipera. Dane firmy kurierskiej są fikcyjne. Strona działa niezależnie od edytora i nie wymaga logowania.
 
 Po zainstalowaniu zależności frontendu uruchom z katalogu głównego `node frontend/check-pages.mjs`. Test korzysta z Chrome i lokalnych plików. Aby sprawdzić opublikowaną stronę, ustaw wcześniej `$env:PAGES_URL = 'https://mknieszner.github.io/prisma/'`.
 

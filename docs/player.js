@@ -27,7 +27,7 @@ function install(section) {
   const at = sel => box.querySelector(sel);
   const audio = new Audio();
   audio.preload = 'metadata';
-  audio.src = 'media/' + key + '.mp3';
+  audio.src = 'media/' + key + '.mp3?v=2';
   players.push(audio);
   section.querySelector('.headline').insertAdjacentHTML('beforeend',
     `<span class="meta">${icon('clock')}${clock(duration)}</span>`);
@@ -38,9 +38,6 @@ function install(section) {
   box.innerHTML = `
     <div class="screen">
       <div class="stage"></div>
-      <button type="button" class="surface" aria-label="Odtwórz pokaz">
-        <span class="call"><b>${icon('play')}</b>Odtwórz</span>
-      </button>
       <div class="subtitle" hidden><span></span></div>
     </div>
     <div class="bar">
@@ -100,7 +97,6 @@ function install(section) {
       caption.firstChild.textContent = text;
       lastPhrase = text;
     }
-    at('.call').hidden = !(t === 0 && audio.paused);
     slider.value = t;
     at('.seek').style.setProperty('--pct', (100*t/duration)+'%');
     if (lastSecond !== Math.floor(t)) {
@@ -118,7 +114,6 @@ function install(section) {
     const paused = audio.paused || audio.ended;
     const title = audio.ended ? 'Odtwórz ponownie' : paused ? 'Odtwórz' : 'Pauza';
     setIcon('.play',paused?'play':'pause',title);
-    at('.surface').setAttribute('aria-label',audio.ended ? 'Odtwórz pokaz ponownie' : paused ? 'Odtwórz pokaz' : 'Wstrzymaj pokaz');
     tick();
   }
   function fail() {
@@ -148,7 +143,7 @@ function install(section) {
   audio.addEventListener('seeked',render);
   audio.addEventListener('error',fail);
   slider.oninput = () => seek(Number(slider.value));
-  at('.play').onclick = at('.surface').onclick = play;
+  at('.play').onclick = play;
   at('.next').onclick = () => seek(chapters[current+1].start);
   at('.prev').onclick = () => seek(chapters[current-1].start);
   chaptersButton.onclick = () => list(menu.hidden);

@@ -44,9 +44,9 @@
   content: ''; display: inline-block; vertical-align: middle; width: 3.2cqw; height: .22cqw;
   margin-right: 1.2cqw; background: var(--accent);
 }
-.cover h3 { font-size: 6.6cqw; line-height: 1.015; letter-spacing: -.062em; margin: 6cqw 0 2.4cqw -.045em; font-weight: 635 }
+.cover h3 { font-size: 6.6cqw; line-height: 1.015; letter-spacing: -.062em; margin: 9.5cqw 0 2.4cqw -.045em; font-weight: 635 }
 .cover p { font-size: 2.15cqw; letter-spacing: -.022em; color: #e4e6f0; line-height: 1.25 }
-.copilot .cover h3 { font-size: 8.3cqw; margin-top: 5.3cqw }
+.copilot .cover h3 { font-size: 8.3cqw; margin-top: 8.8cqw }
 .copilot .cover p { font-size: 2.55cqw }
 .poster::after {
   content: ''; position: absolute; left: 6.3%; bottom: 17%; height: .26cqw;

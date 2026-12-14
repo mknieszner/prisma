@@ -72,12 +72,6 @@ h2 { font-size: clamp(20px,2vw,25px); font-weight: 550; letter-spacing: -.04em; 
 [data-show="dostawa"] .player { --tone: #ffc165 }
 .screen { width: 100%; aspect-ratio: 16 / 9; position: relative; container-type: inline-size; background: #07151b; overflow: hidden }
 .stage { position: absolute; inset: 0 }
-.screen .surface { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; text-align: left; font-size: 1.55cqw }
-.screen .surface:focus-visible { outline-offset: -5px }
-.call { display: flex; align-items: center; gap: 1.3cqw; position: absolute; left: 6.3%; bottom: 13%; font-weight: 560 }
-.call b { display: grid; place-items: center; width: 5.3cqw; aspect-ratio: 1; background: white; color: #11131a; border-radius: 50%; box-shadow: 0 2px 20px #0003; transition: transform .24s }
-.call b svg { width: 41%; height: 41%; margin-left: 5% }
-.surface:hover b { transform: scale(1.09) }
 .subtitle { position: absolute; bottom: 2%; inset-inline: 3%; text-align: center; font-size: min(2.02cqw,40px); z-index: 1; color: #fff; line-height: 1.45; font-weight: 540; text-wrap: balance; pointer-events: none }
 .subtitle span { border-radius: 3px; padding: .14em .45em; background: #030408eb; box-decoration-break: clone; -webkit-box-decoration-break: clone }
 .bar { position: relative; z-index: 4; width: 100%; padding: 5px 20px 11px; background: #14151f }
@@ -92,7 +86,9 @@ h2 { font-size: clamp(20px,2vw,25px); font-weight: 550; letter-spacing: -.04em; 
 .tools button, .list-title button { flex-shrink: 0; border-radius: 8px; display: inline-flex; height: 38px; min-width: 40px; align-items: center; justify-content: center; gap: 9px; color: #e6e7f1 }
 .tools button:hover,.list-title button:hover,.chapters button:hover { background: #ffffff14 }
 .tools button:disabled { opacity: .38; cursor: default }
-.tools button:first-child { margin-left: -6px }
+.tools .play { min-width: 34px; width: 34px; height: 34px; margin-right: 5px; border-radius: 50%; color: #12131b; background: #f5f6ff }
+.tools .play:hover { background: var(--tone) }
+.tools .play svg { width: 18px; height: 18px }
 .tools button[aria-pressed=true] { color: var(--tone); background: #ffffff0f }
 .time { font-size: 13px; margin: 0 10px; white-space: nowrap; letter-spacing: 0 }
 .time span { color: var(--subtle) }
@@ -148,8 +144,6 @@ footer { font-size: 14px; color: var(--subtle); padding: 0 0 44px }
   .subtitle { display: grid; align-items: center; top: 100%; height: 5.2rem; font-size: 13px; font-weight: 480; line-height: 1.38 }
   .subtitle span { padding: 0; background: transparent }
   .player:is(:fullscreen,.expanded) .screen:has(.subtitle:not([hidden])) { width: min(100%, (100dvh - 76px - 5.2rem) * 16 / 9) }
-  .call b { width: 6cqw }
-  .call { font-size: 2cqw }
 }
 @media (max-width: 590px) {
   .wrap { width: calc(100% - 36px) }
@@ -176,8 +170,6 @@ footer { font-size: 14px; color: var(--subtle); padding: 0 0 44px }
   .afterword, .task { font-size: 13px }
   .copy { float: none; margin: 0 0 10px }
   pre { font-size: 12px; overflow: auto }
-  .call b { width: 7.3cqw }
-  .call { font-size: 2.7cqw; bottom: 10% }
 }
 @media (max-width: 410px) {
   .time span { display: none }

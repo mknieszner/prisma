@@ -36,13 +36,20 @@ try {
   const business = page.locator('#biznes');
   const course = page.locator('#szkolenie');
   const click = (section, button) => section.locator('.' + button).click();
-  await click(business, 'surface');
+  for (const section of [business, course]) {
+    assert.equal(await section.locator('.screen button').count(), 0);
+    assert.equal(await section.locator('.bar button.play').count(), 1);
+    assert.equal(await section.getByRole('button', { name: 'Odtwórz', exact: true }).count(), 1);
+  }
+  await click(business, 'play');
   await page.waitForFunction(() => players[0].currentTime > .45);
   await click(business, 'cc');
   assert.match(await business.locator('.subtitle').innerText(), /Kurier/);
   await click(course, 'play');
   await page.waitForFunction(() => players[0].paused && players[1].currentTime > .35);
   await click(course, 'play');
+  await click(course, 'cc');
+  assert.match(await course.locator('.subtitle').innerText(), /GitHub Copilot/);
   await click(course, 'rate');
   await click(course, 'volume');
   assert.deepEqual(await page.evaluate(() => [players[1].paused, players[1].playbackRate, players[1].muted]), [true,1.25,true]);
@@ -57,8 +64,6 @@ try {
   await course.locator('.player:is(:fullscreen,.expanded)').waitFor();
   await click(course, 'fs');
   await course.locator('.player:is(:fullscreen,.expanded)').waitFor({ state: 'detached' });
-  await click(course, 'cc');
-
   // Run every chapter in both directions. Rewinding must restore the correct scene and captions.
   for (const width of [1280, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 820 });
