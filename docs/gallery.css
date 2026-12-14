@@ -25,14 +25,14 @@
   background: var(--canvas);
 }
 * { box-sizing: border-box }
-body,h1,h2,h3,p,blockquote,pre { margin: 0 }
+body,h1,h2,h3,p,pre { margin: 0 }
 body {
   background: radial-gradient(ellipse 75% 570px at 76% -60px, #7968f014, transparent);
   overflow-x: clip;
 }
 a { text-decoration: none; color: inherit }
 a:hover { color: #cebcff }
-button,input,summary { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
+button,input { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
 button { padding: 0; border: 0; background: none }
 :focus-visible { outline: 2px solid #baadff; outline-offset: 3px }
 button svg, nav svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 20px; height: 20px }
@@ -110,21 +110,7 @@ h2 { font-size: clamp(20px,2vw,25px); font-weight: 550; letter-spacing: -.04em; 
 body:has(.expanded) { overflow: hidden }
 .player:is(:fullscreen,.expanded) .screen { flex: none; width: min(100%, (100dvh - 76px) * 16 / 9) }
 .player:is(:fullscreen,.expanded) .bar { flex: none }
-.afterword, .practice { color: var(--subtle); font-size: 14px; margin-top: 18px }
-.practice { border-block: 1px solid var(--hair); margin-top: 26px }
-summary { display: flex; justify-content: space-between; align-items: center; list-style: none; color: #d7ceff; font-weight: 540; font-size: 16px; padding: 20px 0 }
-summary::-webkit-details-marker { display:none }
-summary span::before { content: '+'; font-size: 24px; font-weight: 300 }
-details[open] summary span::before { content: '−' }
-.task { max-width: 820px; font-size: 16px; color: #c3c6d6; line-height: 1.68; padding-bottom: 26px }
-.task h3 { font-weight: 570; color: #fff; font-size: 22px }
-.task p, .task aside, .sample { margin-top: 18px }
-.task aside { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px }
-.task aside a { color: #beafff }
-.task code { font: .94em/1.6 Consolas, monospace; color: #c2e9ff; overflow-wrap: anywhere }
-.sample { background: #161722; padding: 18px 20px; overflow: auto; border-radius: 12px; border: 1px solid var(--hair) }
-.copy { float: right; padding: 5px 10px; border: 1px solid #ffffff30; border-radius: 6px; margin: 0 0 12px 15px; font-size: 13px; color: #efeaff }
-.copy:hover { background: #ffffff12 }
+.afterword { color: var(--subtle); font-size: 14px; margin-top: 18px }
 footer { font-size: 14px; color: var(--subtle); padding: 0 0 44px }
 @media (max-width: 920px) {
   .wrap { width: 92% }
@@ -167,8 +153,7 @@ footer { font-size: 14px; color: var(--subtle); padding: 0 0 44px }
   .bar { padding-inline: 9px }
   .list { bottom: 65px; max-height: calc(100% - 72px); padding: 5px }
   .chapters button { font-size: 13px }
-  .afterword, .task { font-size: 13px }
-  .copy { float: none; margin: 0 0 10px }
+  .afterword { font-size: 13px }
   pre { font-size: 12px; overflow: auto }
 }
 @media (max-width: 410px) {

@@ -2,8 +2,8 @@
 
 [Obejrzyj przykłady prezentacji](https://mknieszner.github.io/prisma/) z polskim lektorem i napisami, bez instalacji.
 
+- [GitHub Copilot w praktyce](https://mknieszner.github.io/prisma/#szkolenie) (2:15) to fragment przykładowego szkolenia wewnętrznego dla programistów. Pokazuje, jak znaleźć błąd w naliczaniu opłaty za dostawę i sprawdzić poprawkę.
 - [Ile kosztuje druga próba doręczenia?](https://mknieszner.github.io/prisma/#biznes) (5:00) to prezentacja dla zarządu fikcyjnej firmy kurierskiej z symulacją kosztów pilotażu.
-- [GitHub Copilot w praktyce](https://mknieszner.github.io/prisma/#szkolenie) (2:15) pokazuje, jak znaleźć błąd w naliczaniu opłaty za dostawę i sprawdzić poprawkę. Pod nagraniem znajdziesz kod i polecenie do samodzielnego ćwiczenia.
 
 Lokalne studio prezentacji animowanych dla Windows x64. Spring Boot udostępnia edytor Angular na http://127.0.0.1:17841/. Uruchom `outputs/Prisma/Uruchom.cmd`. W ustawieniach wybierz logowanie GitHub Copilot albo token z dostępem Copilot Requests. Model i poziomy rozumowania pochodzą z SDK.
 

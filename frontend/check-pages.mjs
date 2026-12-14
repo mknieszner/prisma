@@ -26,33 +26,34 @@ try {
       });
     });
   }
-  await page.addInitScript(() => {
-    // Capture only the text written by the gallery. Leave the system clipboard untouched.
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copied = text; } } });
-  });
   await page.goto(process.env.PAGES_URL || 'https://gallery.test/prisma/');
   await page.waitForFunction(() => players.length === 2 && players.every(a => a.readyState >= 1));
-  assert.deepEqual(await page.evaluate(() => players.map(a => Math.round(a.duration))), [300,135]);
-  const business = page.locator('#biznes');
+  assert.deepEqual(await page.evaluate(() => players.map(a => Math.round(a.duration))), [135,300]);
   const course = page.locator('#szkolenie');
+  const business = page.locator('#biznes');
+  assert.deepEqual(await page.locator('.example').evaluateAll(sections => sections.map(s => s.id)), ['szkolenie', 'biznes']);
+  assert.deepEqual(await page.locator('.headline > span:first-child').allTextContents(), ['01', '02']);
+  assert.equal(await course.locator('details').count(), 0);
+  assert.match(await course.locator('.player + .afterword').innerText(), /szkolenia wewnętrznego/);
+  assert.match(await business.locator('.player + .afterword').innerText(), /firmy kurierskiej/);
   const click = (section, button) => section.locator('.' + button).click();
-  for (const section of [business, course]) {
+  for (const section of [course, business]) {
     assert.equal(await section.locator('.screen button').count(), 0);
     assert.equal(await section.locator('.bar button.play').count(), 1);
     assert.equal(await section.getByRole('button', { name: 'Odtwórz', exact: true }).count(), 1);
   }
   await click(business, 'play');
-  await page.waitForFunction(() => players[0].currentTime > .45);
+  await page.waitForFunction(() => players[1].currentTime > .45);
   await click(business, 'cc');
   assert.match(await business.locator('.subtitle').innerText(), /Kurier/);
   await click(course, 'play');
-  await page.waitForFunction(() => players[0].paused && players[1].currentTime > .35);
+  await page.waitForFunction(() => players[1].paused && players[0].currentTime > .35);
   await click(course, 'play');
   await click(course, 'cc');
   assert.match(await course.locator('.subtitle').innerText(), /GitHub Copilot/);
   await click(course, 'rate');
   await click(course, 'volume');
-  assert.deepEqual(await page.evaluate(() => [players[1].paused, players[1].playbackRate, players[1].muted]), [true,1.25,true]);
+  assert.deepEqual(await page.evaluate(() => [players[0].paused, players[0].playbackRate, players[0].muted]), [true,1.25,true]);
   await click(course, 'contents');
   await course.locator('[data-index="4"]').click();
   assert.equal(await course.locator('.results .bad').count(), 1);
@@ -93,14 +94,8 @@ try {
     });
     assert.equal(checked, 21);
   }
-  await page.locator('.practice summary').click();
-  assert.match(await page.locator('.sample pre').textContent(), /kwotaGr > 15_000/);
-  await course.locator('.copy').first().click();
-  await page.waitForFunction(() => window.copied === document.querySelector('.sample pre').textContent);
-  await course.locator('.copy').last().click();
-  await page.waitForFunction(() => window.copied === document.querySelector('.sample blockquote').textContent);
   assert.deepEqual(errors, []);
-  console.log('Gallery OK: 2 audio tracks, 21 chapters, 4 viewport sizes, controls and exercise.');
+  console.log('Gallery OK: 2 audio tracks, 21 chapters, 4 viewport sizes, controls and descriptions.');
 } finally {
   await browser.close();
 }

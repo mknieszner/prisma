@@ -199,21 +199,3 @@ function install(section) {
   sync();
 }
 document.querySelectorAll('.example').forEach(install);
-document.querySelectorAll('.copy').forEach(button=>{
-  button.onclick = async () => {
-    const source=button.nextElementSibling;
-    const label=button.textContent;
-    try {
-      await navigator.clipboard.writeText(source.textContent);
-      button.textContent='Skopiowano';
-    } catch {
-      const range=document.createRange();
-      range.selectNodeContents(source);
-      getSelection().removeAllRanges();
-      getSelection().addRange(range);
-      button.textContent='Zaznaczono tekst';
-    }
-    button.disabled=true;
-    setTimeout(()=>{button.textContent=label;button.disabled=false;},1800);
-  };
-});
