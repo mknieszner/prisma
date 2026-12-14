@@ -27,7 +27,7 @@ function install(section) {
   const at = sel => box.querySelector(sel);
   const audio = new Audio();
   audio.preload = 'metadata';
-  audio.src = 'media/' + key + '.mp3?v=2';
+  audio.src = section.dataset.audio;
   players.push(audio);
   section.querySelector('.headline').insertAdjacentHTML('beforeend',
     `<span class="meta">${icon('clock')}${clock(duration)}</span>`);

@@ -101,7 +101,7 @@ const shows = {
   ] },
   copilot: { duration: 135, chapters: [
     { title: "GitHub Copilot w praktyce", start: 0, cues: [
-      [0.34, 2.165, "Otwórz czat GitHub Copilot."],
+      [0.34, 2.152, "Otwórz czat GitHub Copilot."],
       [2.767, 7.079, "Pokażę ci, jak z jego pomocą znaleźć błąd w kodzie i sprawdzić, czy poprawka działa."],
       [7.681, 12.917, "Spójrz na ten przykład. Sklep obiecuje darmową dostawę od 150 zł."],
       [13.518, 18.354, "Klient ma dokładnie tyle w koszyku, a sklep wciąż nalicza opłatę. Dlaczego?"],
