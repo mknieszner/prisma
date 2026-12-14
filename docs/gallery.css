@@ -49,8 +49,9 @@ nav { gap: 30px; font-size: 14px; color: #c5c6d6 }
 .repo { gap: 8px; border: 1px solid #ffffff26; color: var(--text); border-radius: 9px; padding: 9px 15px; background: #ffffff05 }
 .repo:hover { border-color: #b6a4ff75 }
 .repo svg { width: 15px; height: 15px }
-.intro { position: relative; display: flex; align-items: center; padding: clamp(42px,5vw,76px) 0 }
-.intro img { position: absolute; width: 58%; right: -9%; mix-blend-mode: screen; mask-image: linear-gradient(90deg, transparent, black 26% 84%, transparent); pointer-events: none }
+.intro { position: relative; padding: clamp(34px,4vw,60px) 0 }
+.intro p { position: relative; z-index: 1; margin-top: 18px; max-width: min(62%, 610px); font-size: clamp(16px,1.4vw,18px); line-height: 1.55; color: #c4c5d5; text-wrap: balance }
+.intro img { position: absolute; width: 58%; right: -9%; top: 50%; transform: translateY(-50%); mix-blend-mode: screen; mask-image: linear-gradient(90deg, transparent, black 26% 84%, transparent); pointer-events: none }
 h1 { position: relative; z-index: 1; font-size: clamp(34px,4.2vw,56px); font-weight: 590; line-height: 1.09; letter-spacing: -.06em }
 h1 span { color: #b9a7ff; background: linear-gradient(100deg,#ada3f2,#e3d9ff 72%,#b4ceff); background-clip: text; -webkit-text-fill-color: transparent; font-weight: 490 }
 .example { position: relative; scroll-margin-top: 20px; margin-bottom: clamp(48px,5vw,74px) }
@@ -138,9 +139,10 @@ footer { font-size: 14px; color: var(--subtle); padding: 0 0 44px }
   .brand img { width: 26px; height: 26px }
   nav { font-size: 12px; gap: 14px }
   .repo { padding: 6px 8px; gap: 4px }
-  .intro { padding-block: 42px }
+  .intro { padding-block: 32px }
   .intro h1 { font-size: clamp(22px,6.1vw,32px); line-height: 1.14 }
-  .intro img { width: 60%; opacity: .44; right: -21%; mask-image: linear-gradient(90deg,transparent 23%,black 65%) }
+  .intro p { max-width: 100%; margin-top: 14px; font-size: 15px; text-wrap: pretty }
+  .intro img { width: 60%; top: 31%; opacity: .44; right: -21%; mask-image: linear-gradient(90deg,transparent 23%,black 65%) }
   .headline { margin-bottom: 10px; gap: 10px }
   .headline > span:first-child { padding-right: 10px; font-size: 12px }
   .headline h2 { font-size: clamp(16px,4.25vw,20px) }

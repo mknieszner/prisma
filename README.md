@@ -1,13 +1,33 @@
 # Prisma Studio
 
-[Obejrzyj przykłady prezentacji](https://mknieszner.github.io/prisma/) z polskim lektorem i napisami, bez instalacji.
+Prisma Studio to platforma AI do tworzenia **animowanych szkoleń, warsztatów i prezentacji z polskim lektorem**.
 
-- [GitHub Copilot w praktyce](https://mknieszner.github.io/prisma/#szkolenie) (2:15) to fragment przykładowego szkolenia wewnętrznego dla programistów. Pokazuje, jak znaleźć błąd w naliczaniu opłaty za dostawę i sprawdzić poprawkę.
-- [Ile kosztuje druga próba doręczenia?](https://mknieszner.github.io/prisma/#biznes) (5:00) to prezentacja dla zarządu fikcyjnej firmy kurierskiej z symulacją kosztów pilotażu.
+W czacie opisujesz, co chcesz pokazać i komu. Prisma przygotowuje sceny, generuje ścieżkę audio i dodaje napisy. Oglądasz efekt w podglądzie i możesz poprosić o poprawki.
 
-Lokalne studio prezentacji animowanych dla Windows x64. Spring Boot udostępnia edytor Angular na http://127.0.0.1:17841/. Uruchom `outputs/Prisma/Uruchom.cmd`. W ustawieniach wybierz logowanie GitHub Copilot albo token z dostępem Copilot Requests. Model i poziomy rozumowania pochodzą z SDK.
+Gotowy pokaz możesz wysłać jako **plik ZIP**. Po rozpakowaniu odbiorca otwiera `START.html` w przeglądarce. Animacje, dźwięk i interaktywne elementy działają bez internetu, instalowania Prismy i logowania.
 
-Pierwszy projekt „Gdzie jest moja paczka?” ma animację Canvas, polskiego lektora i cztery punkty na osi czasu. W ostatnim kadrze działa interaktywny powrót do trasy. Wybierz **Nowa** i opisz wygląd, odbiorcę, ruch i długość pokazu. W kolejnych wiadomościach możesz poprawiać pojedyncze elementy. W trybie lokalnym działają odtwarzanie, edycja scen i nagrań, obróbka obrazów, historia i eksport.
+## [Obejrzyj przykłady w przeglądarce](https://mknieszner.github.io/prisma/)
+
+- [GitHub Copilot w praktyce](https://mknieszner.github.io/prisma/#szkolenie) (2:15) to fragment szkolenia wewnętrznego dla programistów. Pokazuje, jak znaleźć błąd w naliczaniu opłaty za dostawę i sprawdzić poprawkę.
+- [Ile kosztuje druga próba doręczenia?](https://mknieszner.github.io/prisma/#biznes) (5:00) to prezentacja dla zarządu fikcyjnej firmy kurierskiej. Pokazuje koszty ponownych doręczeń i proponuje pilotaż, który ma je ograniczyć.
+
+## Jak przygotować własny warsztat
+
+Wybierz **Nowa**, nadaj projektowi tytuł i w polu **Co chcesz pokazać?** opisz zadanie dla uczestników. Możesz dołączyć własne obrazy lub wzór graficzny.
+
+> Przygotuj trzyminutowe ćwiczenie dla zespołu obsługi klienta. Pokaż wiadomość od klienta, którego przesyłka się spóźnia. Daj uczestnikom do wyboru dwie odpowiedzi. Po kliknięciu niech lektor wyjaśni, jak wybrana odpowiedź może wpłynąć na rozmowę. Na końcu pozwól wrócić do wyboru.
+
+Obejrzyj wynik w podglądzie. W czacie możesz poprosić o zmianę jednej sceny, na przykład „W drugiej odpowiedzi podaj konkretną godzinę kontaktu z klientem”. Wybierz **Narracja**, żeby samodzielnie poprawić tekst lektora lub czas sceny. **Historia** pozwala wrócić do wcześniejszej wersji.
+
+Gdy pokaz jest gotowy, wybierz **Eksportuj** i **Pobierz ZIP**.
+
+## Jak uruchomić edytor
+
+1. W wersji przenośnej dla Windows x64 uruchom `Uruchom.cmd`. Jeśli masz kod źródłowy, najpierw [przygotuj wersję przenośną](#budowanie-i-testy). Po zbudowaniu znajdziesz ją w `outputs/Prisma/`.
+2. Edytor otworzy się w przeglądarce pod adresem [127.0.0.1:17841](http://127.0.0.1:17841/). Na początek możesz obejrzeć „Gdzie jest moja paczka?”. Pokaz ma cztery sceny, a w ostatniej możesz wrócić do mapy trasy.
+3. Aby tworzyć z AI, otwórz **Ustawienia**, zaloguj się do GitHub Copilot lub użyj tokenu z uprawnieniem `Copilot Requests`. Wybierz model. Dostępne modele i poziomy rozumowania zależą od Twojego konta.
+
+Bez połączenia z Copilotem możesz odtwarzać projekty, edytować sceny i nagrania, obrabiać obrazy, przeglądać historię i eksportować pokazy.
 
 ## Usuwanie prezentacji
 
@@ -16,6 +36,8 @@ Kliknij tytuł w górnym pasku. Na liście **Moje prezentacje** wybierz kosz prz
 Po usunięciu otwartej prezentacji Prisma otworzy ostatnio zmienioną spośród pozostałych. Jeśli lista jest pusta, możesz utworzyć prezentację albo otworzyć przykład. Przykład pojawia się automatycznie tylko przy pierwszym uruchomieniu nowej bazy.
 
 ## Model projektu
+
+Edytor Angular działa w przeglądarce. Lokalna aplikacja Spring Boot obsługuje projekty, generowanie nagrań i komunikację z GitHub Copilot SDK.
 
 Każdy zapis w bazie to kompletna migawka czterech wirtualnych plików. Narzędzia Copilota `read_file`, `write_files` i `edit_file` operują tylko na bieżącym projekcie. Można aktualizować cały zestaw w jednym wywołaniu lub zastąpić unikalny fragment tekstu. Źródła demonstracji znajdują się w `src/main/resources/demo`. Nowy projekt dostaje minimalny program z `blank`.
 
