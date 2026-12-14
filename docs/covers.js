@@ -211,11 +211,14 @@ function createCover(stage, key) {
         c.fillStyle = gradient(x-140,-50,x+80,40,'#ffffff00','#ffffff22','#ffffff00');
         c.fillRect(-220,-220,440,440);
         c.restore();
-        // JavaScript's boundary check changes from > to >= in a single keystroke.
-        const pos=-72*widen;
-        const arrow=[[pos-53,-86],[pos+59,0],[pos-53,86]];
-        const strokes=[arrow];
-        if (widen>.06) for (const y of [-35,35]) strokes.push([[31,y],[31+102*widen,y]]);
+        // Reveal the guard's strict inequality operator as the key moves.
+        const pos=-119*widen;
+        const strokes=[[[pos,-90],[pos,16]], [[pos,85],[pos,87]]];
+        if (widen>.05) {
+          for (const x of [-53,73]) {
+            for (const y of [-35,35]) strokes.push([[x*widen,y],[(x+84)*widen,y]]);
+          }
+        }
         c.shadowColor='#21046d';
         c.shadowBlur=23;
         c.shadowOffsetY=9;

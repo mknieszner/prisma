@@ -99,49 +99,52 @@ const shows = {
       [296.685, 299.11, "Za cztery tygodnie wrócę do państwa z wynikami."],
     ] },
   ] },
-  copilot: { duration: 135, chapters: [
-    { title: "GitHub Copilot w praktyce", start: 0, cues: [
-      [0.34, 2.152, "Otwórz czat GitHub Copilot."],
-      [2.767, 7.079, "Pokażę ci, jak z jego pomocą znaleźć błąd w kodzie i sprawdzić, czy poprawka działa."],
-      [7.681, 12.917, "Spójrz na ten przykład. Sklep obiecuje darmową dostawę od 150 zł."],
-      [13.518, 18.354, "Klient ma dokładnie tyle w koszyku, a sklep wciąż nalicza opłatę. Dlaczego?"],
+  copilot: { duration: 150, chapters: [
+    { title: "Wyścig żądań", start: 0, cues: [
+      [0.32, 4.308, "W polu wyszukiwania wpisujesz JavaScript, ale widzisz wyniki dla Javy."],
+      [4.656, 9.171, "Odświeżasz stronę i wszystko działa. Jak złapać taki błąd?"],
+      [9.519, 13.653, "Z pomocą GitHub Copilot odtworzymy go w teście i sprawdzimy poprawkę."],
     ] },
-    { title: "Wskaż kod i opisz problem", start: 18.984, cues: [
-      [19.214, 22.351, "W edytorze zaznacz funkcję, która oblicza koszt dostawy."],
-      [22.953, 25.341, "Upewnij się, że czat widzi zaznaczony kod."],
-      [25.942, 30.441, "Podaj regułę sklepu. Od 150 zł dostawa jest bezpłatna."],
-      [31.042, 34.23, "Funkcja liczy w groszach, więc próg to 15 000."],
+    { title: "Dwa żądania", start: 14.173, cues: [
+      [14.413, 19.858, "Zwolnijmy na chwilę. Po wpisaniu „Java” wyszukiwarka wysyła pierwsze żądanie."],
+      [20.207, 24.615, "Dopisujesz „Script”. Wyszukiwarka wysyła drugie żądanie."],
+      [24.964, 29.388, "Drugie wraca szybciej. Na ekranie pojawia się JavaScript."],
+      [29.737, 34.616, "Po chwili wraca pierwsze i podmienia wynik. To właśnie wyścig żądań."],
     ] },
-    { title: "Poproś o wyjaśnienie", start: 34.86, cues: [
-      [35.09, 38.477, "Zapytaj w czacie, co funkcja zwróci dla 15 000 groszy."],
-      [39.079, 42.242, "Poproś o wyjaśnienie krok po kroku, bez zmieniania kodu."],
-      [42.843, 47.554, "Przyjrzyj się porównaniu. Czy 15 000 jest większe od 15 000?"],
-      [48.252, 53.313, "Nie. Dlatego klient płaci za dostawę 12,99 zł."],
+    { title: "Diagnoza z Copilotem", start: 35.136, cues: [
+      [35.376, 39.133, "Zaznacz funkcję wyszukiwania i dołącz ją do rozmowy z Copilotem."],
+      [39.482, 44.495, "Poproś, żeby prześledził oba wywołania. Podaj kolejność odpowiedzi."],
+      [44.844, 50.904, "Spójrz na ostatnią instrukcję. Każda odpowiedź trafia na ekran, nawet ta nieaktualna."],
     ] },
-    { title: "Najpierw test", start: 53.943, cues: [
-      [54.173, 59.783, "Poproś teraz GitHub Copilot o trzy testy jednostkowe. Podaj w czacie oczekiwane wyniki."],
-      [60.385, 63.572, "Grosz poniżej progu klient powinien zapłacić za dostawę."],
-      [64.174, 67.749, "Dokładnie na progu i grosz powyżej dostawa powinna być bezpłatna."],
-      [68.351, 71.726, "Sprawdź, czy propozycja z czatu obejmuje wszystkie trzy przypadki."],
+    { title: "Test bez zegara", start: 51.424, cues: [
+      [51.664, 55.457, "Jak to sprawdzić, skoro za każdym razem sieć działa trochę inaczej?"],
+      [55.806, 59.234, "Poproś o test, w którym sam ustalisz kolejność odpowiedzi."],
+      [59.583, 65.961, "Zamiast łączyć się z serwerem, użyj dwóch obietnic. To ty decydujesz, kiedy je rozwiązać."],
+      [66.31, 70.133, "Najpierw zwróć wynik drugiego żądania, a dopiero potem pierwszego."],
     ] },
-    { title: "Odtwórz błąd", start: 72.356, cues: [
-      [72.586, 75.748, "Zapisz testy i uruchom w terminalu polecenie z ekranu."],
-      [76.35, 78.213, "Pierwszy i ostatni test przechodzą."],
-      [78.814, 84.325, "Środkowy wykrył błąd. Zamiast zera mamy 1 299 gr."],
-      [84.927, 86.827, "Ten test odtwarza problem klienta."],
+    { title: "Odtworzenie błędu", start: 70.653, cues: [
+      [70.893, 76.273, "Jakiego wyniku oczekujesz? Na ekran powinien trafić wyłącznie JavaScript."],
+      [76.621, 78.333, "Uruchom test w terminalu."],
+      [78.682, 83.456, "Są dwa zapisy. Pierwszy jest poprawny, ale drugi przywraca Javę."],
+      [83.804, 86.793, "Teraz potrafisz odtworzyć błąd za każdym razem."],
     ] },
-    { title: "Sprawdź poprawkę", start: 87.457, cues: [
-      [87.687, 93.085, "W czacie GitHub Copilot poproś o poprawienie samego warunku. Testy zostaw bez zmian."],
-      [93.687, 98.46, "Porównaj obie linie. Zamiast „większe niż” mamy teraz „większe lub równe”."],
-      [99.061, 102.499, "Upewnij się, że próg i wysokość opłaty pozostały takie same."],
-      [103.101, 107.199, "Uruchom jeszcze raz te same testy. Teraz wszystkie trzy przechodzą."],
+    { title: "Poprawka w kodzie", start: 87.313, cues: [
+      [87.553, 91.336, "Poproś Copilota, by poprawił funkcję i zostawił test bez zmian."],
+      [91.685, 97.006, "Każde nowe żądanie dostaje kolejny numer. Zapamiętujemy go przed wysłaniem."],
+      [97.355, 101.517, "Kiedy wraca odpowiedź, porównujemy jej numer z numerem najnowszego żądania."],
+      [101.866, 105.16, "Jeśli się różnią, kończymy funkcję przed wyświetleniem wyniku."],
     ] },
-    { title: "Twoja kolej", start: 107.829, cues: [
-      [108.059, 112.507, "Twoja kolej. Sklep podnosi próg darmowej dostawy do 200 zł."],
-      [113.109, 117.432, "Jakie trzy kwoty sprawdzisz? Zatrzymaj nagranie i zanotuj odpowiedź."],
-      [120.833, 124.446, "Grosz poniżej 200 zł, dokładnie 200 zł i grosz więcej."],
-      [125.048, 128.148, "Tylko w pierwszym przypadku sklep powinien naliczyć opłatę."],
-      [128.749, 134.11, "Pod nagraniem znajdziesz kod i polecenie do czatu. Wypróbuj je teraz w swoim edytorze."],
+    { title: "Ta sama kolejność", start: 105.68, cues: [
+      [105.92, 108.031, "Uruchom ten sam test jeszcze raz."],
+      [108.38, 114.077, "Odpowiedź numer dwa wraca pierwsza. Numery się zgadzają, więc pokazujemy wynik."],
+      [114.426, 120.674, "Wraca jedynka. Najnowsze żądanie nadal ma numer dwa, więc pomijamy starszą odpowiedź."],
+      [121.022, 124.983, "Test przechodzi. Na ekranie zostaje JavaScript."],
+    ] },
+    { title: "Twoja kolej", start: 125.503, cues: [
+      [125.743, 130.131, "Sprawdźmy jeszcze jeden przypadek. Wysyłasz trzy żądania."],
+      [130.479, 135.8, "Odpowiedzi wracają w kolejności druga, pierwsza, trzecia. Którą pokażesz?"],
+      [138.449, 142.387, "Tylko trzecią. Liczy się kolejność wysłania żądań."],
+      [142.736, 149.17, "Poproś Copilota o drugi test. Sprawdź też, czy do tego momentu lista wyników pozostaje pusta."],
     ] },
   ] },
 };

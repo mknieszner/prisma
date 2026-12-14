@@ -106,60 +106,9 @@ const business = [
     ${note('Jeśli wynik będzie bliski progu, powtórzymy pomiar.',3)}</div>`,
 ];
 
-const codeLine = (operator, emphasis=false) =>
-  `<code><span>return</span> kwotaGr <mark class="${emphasis?'lit':''}">${operator}</mark> <b>15_000</b> ? <b>0</b> : <b>1_299</b>;</code>`;
-const editor = () =>
-  `<div class="editor"><small>dostawa.mjs</small>
-    <pre><code><span>export function</span> <em>kosztDostawy</em>(kwotaGr) {</code>
-  ${codeLine('&gt;',true)}
-<code>}</code></pre></div>`;
-const promptLine = (i,copy) => step(i,`<b>Copilot Chat</b><p data-type>${copy}</p>`,'prompt');
-const results = () => `<div class="results">
-  ${['14 999','15 000','15 001'].map((value,i)=>row(1,value+' gr',
-    i===1 ? 'Błąd' : 'OK', i===1 ? 'bad':'pass')).join('')}</div>`;
-
-const tutorial = [
-  () => `<div class="cover"><div class="cover-label">JavaScript</div>
-    <h3>GitHub<br><em>Copilot</em></h3><p>Jak przetestować próg<br>darmowej dostawy?</p></div>`,
-  () => page('Zaznacz funkcję w edytorze',editor()+
-    step(1,'<p>Koszyk <b>150,00 zł</b></p><p>Dostawa <b class="bad">12,99 zł</b></p>','receipt')+
-    note('150,00 zł to 15 000 groszy.',3)),
-  () => page('Co zwróci funkcja dla 15 000 gr?',
-    promptLine(0,'Wyjaśnij wynik dla kwoty 15 000 gr. Zachowaj kod bez zmian.')+
-    `<div class="evaluation">
-      ${step(1,'<code>15_000 &gt; 15_000</code>')}
-      ${step(2,'<code class="bad">false</code>')}
-      ${step(3,'<code>1_299 gr</code>')}
-    </div>`+note('Warunek pomija kwotę równą progowi.',2)),
-  () => page('Poproś o trzy testy graniczne',
-    promptLine(0,'Napisz testy w node:test. Darmowa dostawa obowiązuje od 150 zł włącznie.')+
-    `<div class="cases">
-      ${step(1,'<small>Poniżej progu</small><b>149,99 zł</b><p>Opłata 12,99 zł</p>')}
-      ${step(2,'<small>Na progu</small><b>150,00 zł</b><p>Opłata 0 zł</p>')}
-      ${step(2,'<small>Powyżej progu</small><b>150,01 zł</b><p>Opłata 0 zł</p>')}
-    </div>`),
-  () => page('Który test wykryje błąd?',
-    `<div class="terminal" data-step="0"><code><em>$</em> <span data-type>node --test dostawa.test.mjs</span></code></div>`+
-    split(results(),step(2,'<h4 class="bad">Koszyk 150,00 zł</h4>')+
-      row(2,'Oczekiwano','0 gr')+row(2,'Zwrócono','1 299 gr','bad'),'short')),
-  () => page('Czy wystarczy jeden znak?',
-    promptLine(0,'Popraw wyłącznie warunek w funkcji. Pozostaw testy bez zmian.')+
-    `<div class="diff">
-      ${step(1,'<span>−</span>'+codeLine('&gt;',true),'bad')}
-      ${step(1,'<span>+</span>'+codeLine('&gt;=',true),'pass')}
-    </div>`+step(3,'3 testy zakończone powodzeniem','test-success')),
-  () => page('Nowy próg wynosi 200 zł',
-    note('Jakie trzy wartości sprawdzisz? Zatrzymaj pokaz i zanotuj odpowiedź.')+
-    `<div class="cases quiz">
-      ${step(2,'<small>Poniżej progu</small><b>199,99 zł</b><p>Opłata 12,99 zł</p>')}
-      ${step(2,'<small>Na progu</small><b>200,00 zł</b><p>Opłata 0 zł</p>')}
-      ${step(2,'<small>Powyżej progu</small><b>200,01 zł</b><p>Opłata 0 zł</p>')}
-    </div>`+note('Sprawdź własną odpowiedź w ćwiczeniu pod pokazem.',4)),
-];
-
 function mountScene(stage,key,index,chapter,count) {
   const biz = key==='dostawa';
-  const markup = (biz?business:tutorial)[index]();
+  const markup = biz ? business[index]() : training.markup(index);
   const context = biz?'Logistyka miejska':'GitHub Copilot';
   stage.className = 'stage ' + key + (index?' body-scene':' poster');
   stage.innerHTML = markup + (index ? `<div class="slug"><span>${context}</span><span>${pad(index+1)} / ${pad(count)}</span></div>` : '');
@@ -167,6 +116,7 @@ function mountScene(stage,key,index,chapter,count) {
     stage.style.opacity = 1;
     return createCover(stage, key);
   }
+  if (!biz) return training.animate(stage, index, chapter);
   const clamp = t=>Math.max(0,Math.min(t,1));
   const ease = t=>1-Math.pow(1-clamp(t),3);
   const elements = selector=>[...stage.querySelectorAll(selector)];
@@ -185,10 +135,6 @@ function mountScene(stage,key,index,chapter,count) {
     el.style.strokeDasharray=String(length);
     return {el,length,t0:start(i)+span*delay,duration:span*(i===1?.46:.85)};
   });
-  const typed=elements('[data-type]').map(el=>{
-    const i=Number(el.closest('[data-step]')?.dataset.step||0);
-    return {el,text:el.textContent,t0:cues[i][0],duration:Math.min(3.2,cues[i][1]-cues[i][0])};
-  });
   const dots=stage.querySelector('.dot-grid');
   return f=>{
     stage.style.setProperty('--progress',f.reduced?0:f.progress.toFixed(5));
@@ -203,11 +149,6 @@ function mountScene(stage,key,index,chapter,count) {
     }
     for (const {el,length,t0,duration} of strokes) {
       el.style.strokeDashoffset=length*(1-(f.reduced?Number(f.time>=t0):clamp((f.time-t0)/duration)));
-    }
-    for(const {el,text,t0,duration} of typed) {
-      const n = Math.floor(text.length*clamp((f.time-t0)/duration));
-      const next = f.reduced?text:text.slice(0,n);
-      if (el.textContent!==next) el.textContent=next;
     }
     if (dots) {
       dots.classList.toggle('highlight', f.cue>=2);

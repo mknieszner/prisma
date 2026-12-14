@@ -28,7 +28,7 @@ try {
   }
   await page.goto(process.env.PAGES_URL || 'https://gallery.test/prisma/');
   await page.waitForFunction(() => players.length === 2 && players.every(a => a.readyState >= 1));
-  assert.deepEqual(await page.evaluate(() => players.map(a => Math.round(a.duration))), [135,300]);
+  assert.deepEqual(await page.evaluate(() => players.map(a => Math.round(a.duration))), [150,300]);
   const course = page.locator('#szkolenie');
   const business = page.locator('#biznes');
   assert.deepEqual(await page.locator('.example').evaluateAll(sections => sections.map(s => s.id)), ['szkolenie', 'biznes']);
@@ -50,17 +50,17 @@ try {
   await page.waitForFunction(() => players[1].paused && players[0].currentTime > .35);
   await click(course, 'play');
   await click(course, 'cc');
-  assert.match(await course.locator('.subtitle').innerText(), /GitHub Copilot/);
+  assert.match(await course.locator('.subtitle').innerText(), /JavaScript/);
   await click(course, 'rate');
   await click(course, 'volume');
   assert.deepEqual(await page.evaluate(() => [players[0].paused, players[0].playbackRate, players[0].muted]), [true,1.25,true]);
   await click(course, 'contents');
   await course.locator('[data-index="4"]').click();
-  assert.equal(await course.locator('.results .bad').count(), 1);
+  assert.match(await course.locator('.actual code').textContent(), /'JavaScript', 'Java'/);
   await click(course, 'next');
-  await course.locator('.diff .pass').waitFor();
+  assert.match(await course.locator('.patch .ide').textContent(), /if \(id !== latest\) return/);
   await click(course, 'prev');
-  await course.locator('.results').waitFor();
+  await course.locator('.failure .stack').waitFor();
   await click(course, 'fs');
   await course.locator('.player:is(:fullscreen,.expanded)').waitFor();
   await click(course, 'fs');
@@ -87,6 +87,29 @@ try {
     }
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // Jump directly to the response events in both replays, then rewind the exercise.
+  const lesson = await course.evaluate(el => {
+    const input = el.querySelector('input');
+    const endOfCue = (i,j) => {
+      input.value = shows.copilot.chapters[i].cues[j][1] - .1;
+      input.dispatchEvent(new Event('input'));
+    };
+    function replay(i,j) {
+      endOfCue(i,j);
+      return [el.querySelector('.query b').textContent, el.querySelector('.hit b').textContent];
+    }
+    const before = [replay(1,2), replay(1,3), replay(1,2)];
+    const after = [replay(6,1), replay(6,2)];
+    endOfCue(7,3);
+    const answer = el.querySelector('.solution b').textContent;
+    endOfCue(7,1);
+    return { before, after, answer, hidden: !el.querySelector('.solved') };
+  });
+  const correct = ['JavaScript','JavaScript'];
+  assert.deepEqual(lesson, {
+    before: [correct,['JavaScript','Java'],correct], after: [correct,correct],
+    answer: 'Tylko odpowiedź 3', hidden: true
+  });
   // Run every chapter in both directions. Rewinding must restore the correct scene and captions.
   for (const width of [1280, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 820 });
@@ -114,10 +137,10 @@ try {
       }
       return total;
     });
-    assert.equal(checked, 21);
+    assert.equal(checked, 22);
   }
   assert.deepEqual(errors, []);
-  console.log('Gallery OK: 2 audio tracks, 21 chapters, 4 viewport sizes, controls and descriptions.');
+  console.log('Gallery OK: 2 audio tracks, 22 chapters, request ordering, 4 viewport sizes, controls and descriptions.');
 } finally {
   await browser.close();
 }
