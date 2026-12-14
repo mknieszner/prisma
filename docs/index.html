@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a11">
+  <title>Przykłady wygenerowanych prezentacji Prisma</title>
+  <meta name="description" content="Dwa pokazy Prisma Studio z polską narracją. Analiza kosztów dostawy i miniszkolenie z GitHub Copilot z ćwiczeniem w JavaScript.">
+  <meta property="og:title" content="Prisma Studio. Przykłady prezentacji">
+  <meta property="og:description" content="Obejrzyj prezentację biznesową lub przećwicz pisanie testów z GitHub Copilot.">
+  <link rel="icon" href="prisma.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="scenes.css">
+  <script defer src="narration.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body id="gora">
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="#gora"><img src="prisma.svg" width="32" height="32" alt="">Prisma <span>Studio</span></a>
+      <nav aria-label="Nawigacja">
+        <a href="https://knieszner.pl/#projects">Portfolio</a>
+        <a class="repo" href="https://github.com/mknieszner/prisma" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Przykłady wygenerowanych<br><span>prezentacji Prisma</span></h1>
+      <img src="media/pryzmat.webp" alt="">
+    </div>
+    <noscript>Włącz JavaScript, aby odtworzyć prezentacje.</noscript>
+    <section class="example" id="biznes" aria-labelledby="biz-title" data-show="dostawa">
+      <div class="headline"><span>01</span><h2 id="biz-title">Prezentacja biznesowa</h2></div>
+      <div class="player"></div>
+      <p class="afterword">Studium przypadku fikcyjnej firmy kurierskiej. Wszystkie dane w prezentacji są symulowane.</p>
+    </section>
+    <section class="example" id="szkolenie" aria-labelledby="git-title" data-show="copilot">
+      <div class="headline"><span>02</span><h2 id="git-title">Miniszkolenie z GitHub Copilot</h2></div>
+      <div class="player"></div>
+      <details class="practice">
+        <summary>Wypróbuj przykład z nagrania<span aria-hidden="true"></span></summary>
+        <div class="task">
+          <h3>Jak sprawdzić próg darmowej dostawy?</h3>
+          <p>W edytorze z dostępem do GitHub Copilot utwórz plik <code>dostawa.mjs</code>. Wklej poniższą funkcję i zaznacz ją. Wszystkie kwoty podajemy w groszach.</p>
+          <div class="sample"><button type="button" class="copy">Kopiuj kod</button>
+            <pre><code>export function kosztDostawy(kwotaGr) {
+  return kwotaGr &gt; 15_000 ? 0 : 1_299;
+}</code></pre>
+          </div>
+          <p>Wyślij polecenie w czacie. Sprawdź, czy Copilot widzi zaznaczony kod.</p>
+          <div class="sample"><button type="button" class="copy">Kopiuj polecenie</button>
+            <blockquote>Dostawa jest bezpłatna od 150 zł włącznie. Poniżej tej kwoty kosztuje 12,99 zł. Funkcja przyjmuje i zwraca grosze. Wyjaśnij wynik dla 15 000 gr. Przygotuj w pliku dostawa.test.mjs trzy testy z użyciem node:test i node:assert/strict dla 14 999, 15 000 i 15 001 gr. Oczekuję kolejno 1 299, 0 i 0 gr. Zachowaj obecną implementację funkcji.</blockquote>
+          </div>
+          <p>Przejrzyj testy i zapisz je obok funkcji. W terminalu w tym samym katalogu, z zainstalowanym Node.js 22 lub nowszym, uruchom <code>node --test dostawa.test.mjs</code>. Sprawdź, który test zgłasza błąd.</p>
+          <p>Poproś o poprawę samej funkcji. Porównaj zmianę, ponownie uruchom testy i sprawdź, czy wszystkie trzy przechodzą.</p>
+          <p>W drugiej rundzie zmień próg w funkcji na <code>20_000</code>. Dostosuj kwoty w testach do 19 999, 20 000 i 20 001 groszy. Oczekiwane opłaty pozostają takie same.</p>
+          <aside>Dokumentacja GitHub
+            <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering" target="_blank" rel="noopener noreferrer">Pisanie poleceń ↗</a>
+            <a href="https://docs.github.com/en/copilot/tutorials/write-tests" target="_blank" rel="noopener noreferrer">Tworzenie testów ↗</a>
+            <a href="https://docs.github.com/en/copilot/get-started/best-practices" target="_blank" rel="noopener noreferrer">Weryfikacja odpowiedzi ↗</a>
+          </aside>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Prisma Studio</span><a href="https://github.com/mknieszner/prisma/blob/main/README.md" target="_blank" rel="noopener noreferrer">O projekcie ↗</a></footer>
+</body>
+</html>

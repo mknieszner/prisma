@@ -1,0 +1,166 @@
+/* Scene dimensions follow the width of the 16:9 player, including fullscreen. */
+.stage {
+  --accent: #ffba59;
+  --secondary: #a4d8db;
+  --quiet: #b2c7ca;
+  --line: #c1e3ea38;
+  --track: #c1e3ea18;
+  font-size: 2cqw;
+  line-height: 1.3;
+  color: #f7fbfa;
+  font-weight: 480;
+  letter-spacing: -.025em;
+  background: #081e26;
+  background-image: radial-gradient(ellipse at calc(81% + var(--progress) * 13%) 12%,#1b4755,transparent 71%);
+}
+.stage.copilot {
+  --accent: #bea8ff;
+  --secondary: #9dcffb;
+  --line: #c1b6ff38;
+  --quiet: #bebbd4;
+  background-color: #100f21;
+  background-image: radial-gradient(ellipse at 87% calc(10% + var(--progress) * 26%),#32235d,transparent 66%);
+}
+.stage:has(.paper) {
+  color: #102b31;
+  --accent: #a9490d;
+  --secondary: #24727b;
+  --quiet: #42636a;
+  --line: #16343f38;
+  --track: #25424818;
+  background: linear-gradient(132deg, #fffefa, #f3efe6);
+}
+.stage h3,.stage h4,.stage b { font-weight: 620 }
+.stage h3 { font-size: 4.1cqw; line-height: 1.09; letter-spacing: -.051em; text-wrap: balance }
+.stage h4 { font-size: 3cqw; letter-spacing: -.044em; margin: 0 }
+.stage small { color: var(--quiet); font-size: 1.6cqw }
+.stage em { font-style: normal; color: var(--accent) }
+.stage strong { font-weight: 610; color: var(--accent); letter-spacing: -.062em; line-height: 1.07 }
+.dostawa.poster { background: #051d22 url(media/dostawa.webp) center / cover }
+.copilot.poster { background: #0c0b21 url(media/copilot.webp) center / cover }
+.cover { position: absolute; inset: 8% 0 auto 6.3% }
+.cover-label,.slug { display: flex; align-items: center; font-size: 1.28cqw; font-weight: 620; text-transform: uppercase; letter-spacing: .14em }
+.cover-label::before,.slug span:first-child::before {
+  content: ''; display: inline-block; vertical-align: middle; width: 3.2cqw; height: .22cqw;
+  margin-right: 1.2cqw; background: var(--accent);
+}
+.cover h3 { font-size: 6.6cqw; line-height: 1.015; letter-spacing: -.062em; margin: 6cqw 0 2.4cqw -.045em; font-weight: 635 }
+.cover p { font-size: 2.15cqw; letter-spacing: -.022em; color: #e4e6f0; line-height: 1.25 }
+.copilot .cover h3 { font-size: 8.3cqw; margin-top: 5.3cqw }
+.copilot .cover p { font-size: 2.55cqw }
+.poster::after {
+  content: ''; position: absolute; left: 6.3%; bottom: 17%; height: .26cqw;
+  width: calc(33cqw * var(--progress)); background: var(--accent);
+}
+.slug { position: absolute; inset: 3.7cqw 6.3cqw auto; justify-content: space-between; color: var(--quiet); font-size: 1.25cqw }
+.slug span + span { letter-spacing: .065em }
+.page-body { position: absolute; inset: 8.6cqw 6.3cqw 0 }
+.field { position: absolute; inset: 8cqw 0 9cqw }
+.split,.quality,.closing { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7cqw; align-items: center }
+.split { height: 100% }
+.wide-left { grid-template-columns: 1.45fr 1fr; gap: 6cqw }
+.note { font-size: 1.8cqw; color: var(--quiet); line-height: 1.4; margin-top: 2cqw; text-wrap: pretty }
+.metric strong,.closing strong { font-size: 7.5cqw; white-space: nowrap }
+.metric p { font-size: 2.34cqw; line-height: 1.2; text-wrap: pretty; margin-top: .75cqw; letter-spacing: -.033em }
+.ledger-row,.column > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw }
+.ledger-row { font-size: 1.93cqw; padding: 1.5cqw 0; border-top: .11cqw solid var(--line) }
+.ledger-row b,.column b { white-space: nowrap; font-size: 2.26cqw; letter-spacing: -.045em }
+.total,.hot { color: var(--accent) }
+.total { font-weight: 595 }
+.total b { font-size: 2.56cqw }
+.column { margin-bottom: 3cqw; font-size: 1.97cqw }
+.column:last-child { margin-bottom: 0 }
+.column i { display: block; position: relative; height: 1.32cqw; background-color: var(--track); margin-top: .75cqw; border-radius: .2cqw }
+.column i::before {
+  content: ''; position: absolute; inset: 0; width: var(--width); background: var(--secondary);
+  border-radius: inherit; transform-origin: left center; transform: scaleX(var(--fill));
+}
+.hot i::before { background: var(--accent) }
+
+.parcels .wide-left { grid-template-columns: 1.04fr 1fr; gap: 4cqw }
+.dot-grid { display: grid; grid-template-columns: repeat(25,1.45cqw); row-gap: .45cqw; margin-bottom: 1cqw }
+.dot-grid i { width: .84cqw; height: .84cqw; border-radius: 50%; background-color: var(--secondary) }
+.dot-grid.highlight i.orange { background-color: var(--accent) }
+.parcels .metric strong { font-size: 6.4cqw }
+.parcels .metric:first-child strong { color: var(--secondary) }
+.parcels .metric + .metric { margin-top: 3cqw }
+.parcels .metric p { font-size: 2.15cqw }
+.photo { position: absolute; inset: 0 0 0 56%; background: #0c1f24 }
+.photo img { display: block; object-fit: cover; width: 100%; height: 100% }
+.photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#00141dcc,transparent 22%) }
+.photo ~ .slug span:last-child { color: white; text-shadow: 0 .1cqw .5cqw #000 }
+.left-copy { position: absolute; inset: 9cqw 50% 0 6.3cqw }
+.left-copy h3 { font-size: 3.6cqw; margin-bottom: 4.5cqw }
+.left-copy .metric { margin: -1.5cqw 0 2.4cqw }
+.left-copy .metric strong { font-size: 5.6cqw }
+.left-copy .metric p { font-size: 1.9cqw }
+.left-copy .note { margin-top: .35cqw }
+.route { display: block; width: 99%; margin-inline: auto; color: #efffff }
+.route text { fill: currentColor; font: 520 21px Inter,sans-serif; letter-spacing: -.025em }
+.chart-key { display: flex; gap: 3.6cqw; margin-top: 1.4cqw; font-size: 1.8cqw }
+.chart-key div::before { content: ''; display: inline-block; width: 2cqw; height: .32cqw; vertical-align: middle; background: var(--accent); margin-right: .9cqw }
+.chart-key div + div::before { background: #86edde }
+.sensitivity { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 1fr 1fr }
+.axis-label { position: absolute; left: 0; font-size: 1.8cqw; color: var(--quiet) }
+.zero { position: absolute; width: 100%; top: 14cqw; height: .16cqw; background-color: var(--line) }
+.sensitivity [data-step] { position: relative; display: flex; justify-content: center; text-align: center }
+.sensitivity :is(i,b,span,small) { position: absolute }
+.sensitivity b { top: 10cqw; font-size: 2.7cqw }
+.sensitivity i { top: 14cqw; width: 11cqw; height: .36cqw; transform: scaleY(var(--fill)); background: var(--quiet); transform-origin: top }
+.sensitivity .up i { top: 4cqw; height: 10cqw; background: var(--secondary); transform-origin: bottom }
+.sensitivity .down i { height: 5cqw; background: var(--accent) }
+.sensitivity .up b { top: 0; color: var(--secondary) }
+.sensitivity .down b { top: 19.35cqw; color: var(--accent) }
+.sensitivity span { top: 23.7cqw; font-size: 2.35cqw; font-weight: 650 }
+.sensitivity small { top: 27.1cqw; width: 100%; text-align:center }
+.quality { margin: 1.5cqw 0 3cqw; align-items: start; border-bottom: .12cqw solid var(--line); padding-bottom: 3.3cqw }
+.quality strong { font-size: 5.8cqw }
+.quality h4 { margin: 1.5cqw 0 .7cqw }
+.quality p { max-width: 35cqw; text-wrap: pretty }
+.quality + .note { font-size: 2cqw }
+.finale { position: absolute; inset: 9cqw 6.3cqw auto }
+.closing { padding-block: 4cqw; gap: 4cqw; border-bottom: .13cqw solid var(--line); margin-bottom: 3cqw }
+.closing strong { font-size: 10.1cqw }
+.closing p { font-size: 2.9cqw; line-height: 1.16; letter-spacing: -.04em }
+.closing + div b { display: block; font-size: 2.2cqw; color: var(--secondary); margin-bottom: .6cqw }
+.finale .note { margin-top: 1.3cqw }
+
+/* Training — the editor, terminal and test results reuse the same timeline. */
+.copilot code,.copilot pre { font: 500 2.45cqw/1.53 Consolas,'SFMono-Regular',monospace; letter-spacing: -.025em }
+.copilot .bad { color: #ff9aab }
+.copilot .pass,.test-success { color: #73e9bd }
+.editor,.terminal { background-color: #090912bf; border: .12cqw solid var(--line); border-radius: 1.1cqw }
+.editor pre,.terminal { padding: 2cqw 2.9cqw }
+.editor small { display: block; padding: 1.1cqw 2.9cqw; border-bottom: .12cqw solid var(--line) }
+.copilot code span { color: #c3aeff }
+.copilot code em { color: #9adeff }
+.copilot code b { color: #ffcf95; font-weight: inherit }
+.copilot code mark { color: white; background: none }
+.copilot code .lit { background-color: #ffc68730; outline: .12cqw solid #ffcf95; outline-offset: .15cqw; border-radius: .2cqw }
+.receipt { display: flex; padding-top: 2.7cqw; gap: 5.5cqw; font-size: 2.25cqw }
+.receipt b { margin-left: .5cqw }
+.copilot .note { font-size: 2.04cqw }
+.prompt { border-left: .28cqw solid var(--accent); padding-left: 2.4cqw; min-height: 10cqw }
+.prompt b { display: block; font-size: 1.7cqw; margin-bottom: .75cqw; color: var(--accent) }
+.prompt p { max-width: 81cqw; font-size: 2.46cqw; line-height: 1.24; letter-spacing: -.03em }
+[data-type]::after { content: ''; display: inline-block; vertical-align: middle; background: var(--accent); width: .12cqw; height: 1em; margin-left: .25cqw }
+.evaluation,.cases { display: flex; align-items: center; margin: 4cqw 0 }
+.evaluation code { font-size: 3.24cqw; color: var(--secondary) }
+.evaluation div + div::before { content: '→'; margin: 0 4cqw; color: var(--quiet); font-size: 3cqw }
+.cases { margin-top: 4.7cqw; justify-content: space-between }
+.cases div { width: 30%; border-top: .13cqw solid var(--line); padding-top: 1.6cqw }
+.cases div:nth-child(2) { border-color: var(--accent); color: var(--accent) }
+.cases b { font-size: 3.95cqw; letter-spacing: -.057em; display: block; margin: .62cqw 0 }
+.cases p { font-size: 1.97cqw }
+.copilot .terminal code { color: white; font-size: 2.3cqw }
+.short { margin-top: 3.6cqw; height: auto; align-items: start }
+.short h4 { padding: .8cqw 0 1.6cqw }
+.results .ledger-row span { color: #fff }
+.diff { margin: 2.7cqw 0 1.6cqw }
+.diff > div { display: flex; align-items: center; gap: 2.2cqw; padding: .75cqw 2.1cqw; background: #fa7b8b14 }
+.diff > div + div { background: #56e7ae13 }
+.diff code { color: white; font-size: 2.33cqw }
+.diff .pass .lit { background: #57f7ae30; outline-color: #73e9bd }
+.test-success { font-size: 2.15cqw; font-weight: 580 }
+.copilot .field > .note:first-child { margin: 0; font-size: 2.43cqw }
+.quiz { margin-block: 4cqw }

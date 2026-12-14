@@ -1,5 +1,10 @@
 # Prisma Studio
 
+[Obejrzyj przykłady prezentacji](https://mknieszner.github.io/prisma/) z polskim lektorem i napisami, bez instalacji.
+
+- [Ile kosztuje druga próba doręczenia?](https://mknieszner.github.io/prisma/#biznes) (5:00) to prezentacja dla zarządu fikcyjnej firmy kurierskiej z symulacją kosztów pilotażu.
+- [GitHub Copilot w praktyce](https://mknieszner.github.io/prisma/#szkolenie) (2:15) pokazuje, jak znaleźć błąd w naliczaniu opłaty za dostawę i sprawdzić poprawkę. Pod nagraniem znajdziesz kod i polecenie do samodzielnego ćwiczenia.
+
 Lokalne studio prezentacji animowanych dla Windows x64. Spring Boot udostępnia edytor Angular na http://127.0.0.1:17841/. Uruchom `outputs/Prisma/Uruchom.cmd`. W ustawieniach wybierz logowanie GitHub Copilot albo token z dostępem Copilot Requests. Model i poziomy rozumowania pochodzą z SDK.
 
 Pierwszy projekt „Gdzie jest moja paczka?” ma animację Canvas, polskiego lektora i cztery punkty na osi czasu. W ostatnim kadrze działa interaktywny powrót do trasy. Wybierz **Nowa** i opisz wygląd, odbiorcę, ruch i długość pokazu. W kolejnych wiadomościach możesz poprawiać pojedyncze elementy. W trybie lokalnym działają odtwarzanie, edycja scen i nagrań, obróbka obrazów, historia i eksport.
@@ -89,6 +94,12 @@ node check.mjs run
 Expand-Archive ../work/Prisma-W-drodze.zip ../work/demo -Force
 node check.mjs offline
 ```
+
+## Galeria na GitHub Pages
+
+GitHub Pages publikuje pliki z katalogu `docs` na gałęzi `main`. Oba pokazy powstały bezpośrednio w HTML, CSS i JavaScript jako przykłady możliwości Prismy. Nagrania wykorzystują ten sam polski głos co aplikacja. Dane firmy kurierskiej są fikcyjne. Strona działa niezależnie od edytora i nie wymaga logowania.
+
+Po zainstalowaniu zależności frontendu uruchom z katalogu głównego `node frontend/check-pages.mjs`. Test korzysta z Chrome i lokalnych plików. Aby sprawdzić opublikowaną stronę, ustaw wcześniej `$env:PAGES_URL = 'https://mknieszner.github.io/prisma/'`.
 
 ## Komponenty
 
