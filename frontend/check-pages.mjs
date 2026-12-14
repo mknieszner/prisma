@@ -65,6 +65,28 @@ try {
   await course.locator('.player:is(:fullscreen,.expanded)').waitFor();
   await click(course, 'fs');
   await course.locator('.player:is(:fullscreen,.expanded)').waitFor({ state: 'detached' });
+  // Covers respond to the same seeks as the captions, independently of the silent preview.
+  for (const section of [course, business]) {
+    const cover = section.locator('.poster canvas[aria-hidden="true"]');
+    for (const motion of ['no-preference', 'reduce']) {
+      await page.emulateMedia({ reducedMotion: motion });
+      const result = await section.evaluate(el => {
+        const input = el.querySelector('input');
+        function seek(seconds) {
+          input.value = seconds;
+          input.dispatchEvent(new Event('input'));
+          return el.querySelector('.poster canvas').toDataURL();
+        }
+        const start = seek(0);
+        const middle = seek(7.2);
+        const back = seek(0);
+        return { changed: start !== middle, restored: back === start };
+      });
+      assert.equal(await cover.count(), 1);
+      assert.deepEqual(result, { changed: motion !== 'reduce', restored: true });
+    }
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   // Run every chapter in both directions. Rewinding must restore the correct scene and captions.
   for (const width of [1280, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 820 });

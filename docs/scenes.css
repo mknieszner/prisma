@@ -36,8 +36,13 @@
 .stage small { color: var(--quiet); font-size: 1.6cqw }
 .stage em { font-style: normal; color: var(--accent) }
 .stage strong { font-weight: 610; color: var(--accent); letter-spacing: -.062em; line-height: 1.07 }
-.dostawa.poster { background: #051d22 url(media/dostawa.webp) center / cover }
-.copilot.poster { background: #0c0b21 url(media/copilot.webp) center / cover }
+.dostawa.poster { background: #041a21 }
+.copilot.poster { background: #0c0921 }
+.poster canvas {
+  position: absolute; inset: 0 0 0 auto; width: 75%; height: 100%; pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 31%);
+}
+.dostawa.poster canvas { mask-image: linear-gradient(90deg, transparent 7%, #0002 20%, #000 42%) }
 .cover { position: absolute; inset: 8% 0 auto 6.3% }
 .cover-label,.slug { display: flex; align-items: center; font-size: 1.28cqw; font-weight: 620; text-transform: uppercase; letter-spacing: .14em }
 .cover-label::before,.slug span:first-child::before {

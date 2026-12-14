@@ -69,6 +69,8 @@ function install(section) {
   const caption = at('.subtitle');
   let frame, current=-1, lastSecond=-1, lastPhrase='', captions=false;
   let paint;
+  // Negative time is a silent, one-shot lead-in. The audio clock always starts at zero.
+  let lead = reduced.matches ? 0 : -4.8, lastTick = 0, visible = false, started = false;
   const setIcon = (selector, name, title) => {
     const button = at(selector);
     button.innerHTML = icon(name);
@@ -90,7 +92,7 @@ function install(section) {
     }
     const length = (chapters[i+1]?.start ?? duration) - chapter.start;
     const phrase = chapter.cues.findLastIndex(([start])=>start<=t);
-    paint({time:t, index:i, localTime:t-chapter.start, progress:(t-chapter.start)/length,
+    paint({time:t, lead, index:i, localTime:t-chapter.start, progress:(t-chapter.start)/length,
       chapterDuration:length, cue:Math.max(0,phrase), reduced:reduced.matches});
     const text = captions ? chapter.cues[Math.max(phrase,0)][2] : '';
     if (lastPhrase !== text) {
@@ -105,9 +107,20 @@ function install(section) {
       slider.setAttribute('aria-valuetext',clock(t)+' z '+clock(duration));
     }
   }
-  function tick() {
+  function tick(now = performance.now()) {
+    const preview = !started && visible && !document.hidden && lead < 0 && !reduced.matches;
+    if (preview && lastTick) lead = Math.min(0, lead + Math.max(0, now - lastTick) / 1000);
+    lastTick = preview ? now : 0;
     render();
-    if (!audio.paused && !audio.ended) frame = requestAnimationFrame(tick);
+    if ((preview && lead < 0) || (!audio.paused && !audio.ended)) frame = requestAnimationFrame(tick);
+  }
+  function refreshPreview() {
+    if (reduced.matches) lead = 0;
+    lastTick = 0;
+    if (audio.paused) {
+      cancelAnimationFrame(frame);
+      tick();
+    }
   }
   function sync() {
     cancelAnimationFrame(frame);
@@ -121,6 +134,8 @@ function install(section) {
     at('.notice').hidden = false;
   }
   function seek(t) {
+    if (!started) lead = 0;
+    started = true;
     audio.currentTime = Math.max(0,Math.min(duration,t));
     render();
   }
@@ -135,6 +150,7 @@ function install(section) {
     for (const other of players) if (other !== audio) other.pause();
     if (audio.ended || audio.currentTime >= duration-.02) seek(0);
     at('.notice').hidden=true;
+    started = true;
     audio.play().catch(e=>{ if(e.name!=='AbortError') fail(); });
   }
   audio.addEventListener('play',sync);
@@ -195,6 +211,13 @@ function install(section) {
     const action = {ArrowLeft:'prev',ArrowRight:'next',KeyM:'volume',KeyC:'cc',KeyF:'fs',KeyK:'play'}[e.code];
     if (action) { e.preventDefault(); at('.'+action).click(); }
   });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .45;
+    refreshPreview();
+  }, {threshold:.45}).observe(stage);
+  new ResizeObserver(() => { if (!current && audio.paused) render(); }).observe(stage);
+  reduced.addEventListener('change', refreshPreview);
+  document.addEventListener('visibilitychange', refreshPreview);
   list(false,false);
   sync();
 }

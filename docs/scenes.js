@@ -163,6 +163,10 @@ function mountScene(stage,key,index,chapter,count) {
   const context = biz?'Logistyka miejska':'GitHub Copilot';
   stage.className = 'stage ' + key + (index?' body-scene':' poster');
   stage.innerHTML = markup + (index ? `<div class="slug"><span>${context}</span><span>${pad(index+1)} / ${pad(count)}</span></div>` : '');
+  if (!index) {
+    stage.style.opacity = 1;
+    return createCover(stage, key);
+  }
   const clamp = t=>Math.max(0,Math.min(t,1));
   const ease = t=>1-Math.pow(1-clamp(t),3);
   const elements = selector=>[...stage.querySelectorAll(selector)];
@@ -188,7 +192,7 @@ function mountScene(stage,key,index,chapter,count) {
   const dots=stage.querySelector('.dot-grid');
   return f=>{
     stage.style.setProperty('--progress',f.reduced?0:f.progress.toFixed(5));
-    const enter = !index || f.reduced ? 1 : ease(f.localTime/.48);
+    const enter = f.reduced ? 1 : ease(f.localTime/.48);
     stage.style.opacity = .8+.2*enter;
     for(const {el,t0,bar} of reveals) {
       const t = f.time-t0;
